@@ -181,3 +181,100 @@ function modifierEmail(int $userId, string $nvEmail): ?string {
 
     return null; // Succès (aucune erreur)
 }
+
+function ajouterAppareil(int $userId, string $nomAppareil): void {
+    $connexion = Connexion();
+
+    $stmt = $connexion->prepare("INSERT INTO appareil (nom, id_user) VALUES (:nomAppareil, :userId)");
+    $stmt->execute([
+        'nomAppareil' => $nomAppareil,
+        'userId'      => $userId
+    ]);
+}
+
+function getAppareils(int $userId): array {
+    $connexion = Connexion();
+
+    $stmt = $connexion->prepare("SELECT id_appareil, nom FROM appareil WHERE id_user = :userId");
+    $stmt->execute(['userId' => $userId]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getCompteurPas(int $userId): int {
+    $connexion = Connexion();
+    $stmt = $connexion->prepare("SELECT compteurPas FROM parametres WHERE id_user = :userId");
+    $stmt->execute(['userId' => $userId]);
+    return (int) $stmt->fetchColumn();
+}
+
+function updateCompteurPas(int $userId): void {
+    $connexion = Connexion();
+    $stmt = $connexion->prepare("UPDATE parametres SET compteurPas = 1 - compteurPas WHERE id_user = :userId");
+    $stmt->execute(['userId' => $userId]);
+}
+
+function suppAppareil(int $appareilId):void{
+    $connexion = Connexion();
+    $stmt = $connexion->prepare("DELETE FROM appareil WHERE id_appareil = :appareilId");
+    $stmt->execute(['appareilId'=>$appareilId]);
+}
+
+function getLangage(int $userId): string {
+    $connexion = Connexion();
+
+    $stmt = $connexion->prepare("SELECT langue FROM parametres WHERE id_user = :userId");
+    $stmt->execute(['userId' => $userId]);
+    $langue = $stmt->fetchColumn();
+    $stmt->closeCursor();
+
+    return $langue ?: '';
+}
+
+function getNotifications(int $userId): array {
+    $connexion = Connexion();
+
+    $stmt = $connexion->prepare("
+        SELECT notifHydratation, notifSeance, notifRepas 
+        FROM parametres 
+        WHERE id_user = :userId
+    ");
+    $stmt->execute(['userId' => $userId]);
+    $notifs = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt->closeCursor();
+
+    return $notifs ?: [
+        'notifHydratation' => 0,
+        'notifSeance'      => 0,
+        'notifRepas'       => 0
+    ];
+}
+
+function updateNotifications(int $userId, int $hydratation, int $seance, int $repas): void {
+    $connexion = Connexion();
+
+    $check = $connexion->prepare("SELECT id_param FROM parametres WHERE id_user = :userId");
+    $check->execute(['userId' => $userId]);
+
+    if ($check->fetch()) {
+        $stmt = $connexion->prepare("
+            UPDATE parametres 
+            SET notifHydratation = :hydratation,
+                notifSeance = :seance,
+                notifRepas = :repas
+            WHERE id_user = :userId
+        ");
+    } else {
+        // Crée la ligne automatiquement si l'utilisateur n'en a pas encore
+        $stmt = $connexion->prepare("
+            INSERT INTO parametres (notifHydratation, notifSeance, notifRepas, langue, connectiviteMontre, connectiviteBalance, compteurPas, id_user)
+            VALUES (:hydratation, :seance, :repas, 'fr', 0, 0, 0, :userId)
+        ");
+    }
+
+    $stmt->execute([
+        'hydratation' => $hydratation,
+        'seance'      => $seance,
+        'repas'       => $repas,
+        'userId'      => $userId
+    ]);
+}

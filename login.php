@@ -20,40 +20,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <body>
-        <p>page connexion</p>
+<?php require_once ('includes/header.php'); ?>
+
+<div id="login_body">
+
+    <img src="style/icons/Be-Healthy_logo.svg" id="login_logo">
+
+    <h1>BE HEALTHY</h1>
 
         <form method="POST">
-            <label>
-                Adresse-Mail :
-                <input type="text" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"/>
-            </label>
+            <div>
+                <input type="text" name="email" placeholder="ADRESSE-MAIL" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"/>
+            </div>
 
-            <label>
-                Mot de Passe :
-                <input type="password" name="mdp" value="<?= htmlspecialchars($_POST['mdp'] ?? '') ?>"/>
-            </label>
+            <div>
+                <input type="password" name="mdp" placeholder="MOT DE PASSE" value="<?= htmlspecialchars($_POST['mdp'] ?? '') ?>"/>
+            </div>
 
-            <button>CONNEXION</button>
+            <a href="login/motDePasseOublie.php" id="forgotten_button">MOT DE PASSE OUBLIÉ</a>
+
+            <button type="submit" id="login_button">CONNEXION</button>
 
         </form>
 
-        <a href="filesPHP/motDePasseOublie.php" type="button">MOT DE PASSE OUBLIÉ</a>
 
-        <a href="filesPHP/p_inscription.php">S'INSCRIRE</a>
+        <a href="login/p_inscription.php" id="inscription_button">S'INSCRIRE</a>
+
+        <hr>
 
         <script src="https://accounts.google.com/gsi/client" async defer></script>
 
         <div id="g_id_onload"
-             data-client_id="315466710562-hji77ere2gg2ntbpopangpo4utgkpnvk.apps.googleusercontent.com"             data-login_uri="http://localhost/sae/Code/be_health/google_callback.php"
+             data-client_id="315466710562-hji77ere2gg2ntbpopangpo4utgkpnvk.apps.googleusercontent.com"
              data-login_uri="http://localhost/sae/Code/be_health/filesPHP/google_callback.php"
              data-auto_prompt="false">
         </div>
@@ -63,8 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              data-size="large"
              data-theme="outline"
              data-text="sign_in_with"
-             data-shape="rectangular"
+             data-shape="pill"
+             data-width ="350"
              data-logo_alignment="left">
         </div>
-    </body>
+</div>
+</body>
 </html>

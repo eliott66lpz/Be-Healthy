@@ -24,6 +24,15 @@ body {
     font-style: normal;
 }
 
+@font-face {
+    font-family: "Fredoka";
+    src:
+            local('./fonts/Fredoka'),
+            url('./fonts/Fredoka-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 @media (max-width: 768px) and (orientation: portrait) {
 
     /* Barre de séparation */
@@ -100,3 +109,925 @@ body {
         font-family: 'Poppins', sans-serif;
     }
 }
+
+/*pop-up*/
+
+#popup-overlay{
+    position:fixed;
+    top:0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index : 98;
+    display: none;
+}
+
+#popup-overlay.open{
+    display: block;
+}
+
+.popup-content{
+    max-width: 600px;
+    width: 100%;
+    padding: 30px;
+    box-sizing:border-box;
+    background: gray;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup-content p{
+    margin: 20px;
+}
+
+.popup-exit{
+    position:absolute;
+    top: 10px;
+    right: 10px;
+    text-decoration: none;
+}
+
+/* CSS Page Paramètres */
+
+
+#barre_haut{
+    background-color: #D3B3F2;
+    height: 60px;
+}
+
+#settings_body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: calc(100vh - 130px); /* Correction de la syntaxe calc() */
+    background-color: #F5F3F0;
+}
+
+.settings_button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    background-color: white;
+    width: 90%;
+    box-sizing: border-box;
+    padding: 12px 20px 12px 30px;
+    margin: 10px auto;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #858585;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+}
+
+.settings_img {
+    width: 24px;                /* Ajuste la taille de tes icônes ici */
+    height: 24px;
+    object-fit: contain;
+}
+
+.settings_icon {
+    width: 24px;                /* Taille de ton icône */
+    height: 24px;
+}
+
+
+/* Page de connexion */
+
+#login_body {
+    display: flex;
+    flex-direction: column;
+    background-color: #F5F3F0;
+    align-items: center;
+}
+
+#login_body form {
+    width: 90%;
+    margin: 0 auto;
+}
+
+#login_body label {
+    font-family: 'Poppins', sans-serif;
+}
+
+#inscription_button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color: #D3B3F2;
+    width: 90%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    margin: 10px auto;
+    border-radius: 100px;
+    text-decoration: none;
+    color: #858585;
+    font-family: 'Poppins', sans-serif;
+}
+
+#login_button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color: #f2f0ec;
+    border: 1px solid #858585;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    margin: 10px 0;
+    border-radius: 100px;
+    text-decoration: none;
+    color: #858585;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+#login_body input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    border-radius: 100px;
+    background-color: #f2f0ec;
+    border: 1px solid #858585;
+    outline: none;
+    margin: 10px 0;
+}
+
+#forgotten_button {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    text-decoration: underline;
+    color: #858585;
+    margin-bottom: 25px;
+}
+
+#login_logo{
+    margin-top: 25px;
+    width: 110px;
+    height: 110px;
+}
+
+#login_body h1{
+    font-family: 'Fredoka', sans-serif;
+    font-weight: bold;
+    font-size: 25px;
+    color: #D3B3F2;
+}
+
+#login_body hr {
+    width: 90%;
+    border: none;
+    border-top: 1px solid #858585;
+    margin: 20px auto;
+}
+
+#login_body input::placeholder {
+    font-family: 'Poppins', sans-serif;
+    color: #858585;
+}
+
+/* Page Inscription */
+
+/* Page Inscription */
+
+#inscription_body {
+    display: flex;
+    flex-direction: column;
+    background-color: #F5F3F0;
+    align-items: center;
+    padding-bottom: 30px;
+}
+
+#inscription_body form {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#inscription_body label {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #858585;
+    margin-top: 8px;
+}
+
+#inscription_body input,
+#inscription_body select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    border-radius: 100px;
+    background-color: #f2f0ec;
+    border: 1px solid #858585;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    color: #333333;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+#inscription_body button[type="submit"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D3B3F2;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 100px;
+    color: #858585;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+#inscription_body h1{
+    color: #D3B3F2;
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* Page Parametres Confidentialité */
+
+#confidentiality_body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;   /* Aligne tous les blocs à gauche */
+    background-color: #F5F3F0;
+    padding: 20px;             /* Marge intérieure propre par rapport aux bords */
+}
+
+#confidentiality_body h1{
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Fredoka', sans-serif;
+    color: #D3B3F2;
+}
+
+#confidentiality_body h2 {
+    margin-left: 0;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+    color: #858585;
+}
+
+#confidentiality_body form {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+#confidentiality_body label {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    margin: 8px 0 10px 0;
+}
+
+#confidentiality_body input {
+    display: block;
+    width: 90%;                /* Garde exactement la taille que vous avez choisie */
+    box-sizing: border-box;
+    padding: 7px 15px;
+    border-radius: 100px;
+    background-color: #f2f0ec;
+    border: 1px solid #858585;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    color: #333333;
+    margin: 0 0 12px 0;        /* Aligné à 0 à gauche */
+}
+
+#delete_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D1D0D0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    margin: 15px 0;
+    border: 2px solid #858585;
+    border-radius: 100px;
+    color: #D30000;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+.settings_submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D3B3F2;
+    width: 50%;
+    box-sizing: border-box;
+    padding: 7px 15px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 100px;
+    color: #858585;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+#confidentiality_body hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #333333;
+    margin: 15px 0;
+}
+
+
+/* Page Parametres Connectivité */
+
+#connectivty_body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #F5F3F0;
+    padding: 20px;
+}
+
+#connectivty_body h1 {
+    align-self: center;
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Fredoka', sans-serif;
+    color: #D3B3F2;
+    margin-bottom: 20px;
+}
+
+#connectivty_body h2 {
+    font-size: 18px;
+    font-family: 'Poppins', sans-serif;
+    color: #858585;
+    margin: 10px 0;
+}
+
+#item_list {
+    list-style: none;
+    background-color: #FFFFFF;
+    border: 1px solid #D3B3F2;
+    border-radius: 15px;
+    padding: 12px 18px;
+    margin: 5px 0 15px 0;
+    width: 98%;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333333;
+}
+
+#item_list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+}
+
+#item_list li a {
+    display: flex;
+    align-items: center;
+}
+
+#item_list li img {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+#open_pop-up {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D3B3F2;
+    padding: 10px 22px;
+    margin: 10px 0 20px 0;
+    border: none;
+    border-radius: 100px;
+    color: #858585;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+#connectivty_body label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+}
+
+#connectivty_body input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #D3B3F2;       /* Case cochée en violet assorti */
+    cursor: pointer;
+}
+
+#pop-up_add_item {
+    width: 85%;
+    max-width: 340px;
+    background-color: #F5F3F0;
+    color: #333333;
+    border: 2px solid #D3B3F2;
+    border-radius: 20px;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+#pop-up_add_item::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+#connectivty_body hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #333333;
+    margin: 15px 0;
+}
+
+#connectivty_body > div:first-of-type {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#pop-up_add_item {
+    width: 85%;
+    max-width: 340px;
+    background-color: #F5F3F0;
+    color: #333333;
+    border: 2px solid #D3B3F2;
+    border-radius: 20px;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+#pop-up_add_item::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+#pop-up_add_item h2 {
+    text-align: center;
+    font-size: 18px;
+    color: #858585;
+    margin: 0 0 15px 0;
+}
+
+/* Bloc Bluetooth (Icône + Texte + Bouton Voir sur une ligne) */
+#bluetooth {
+    background-color: #FFFFFF;
+    border: 1px solid #D3B3F2;
+    border-radius: 15px;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+}
+
+#bluetooth a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-decoration: none;
+}
+
+#bluetooth img {
+    width: 24px;
+    height: 24px;
+}
+
+#bluetooth label {
+    flex: 1;
+    font-size: 13px;
+    color: #333333;
+    cursor: pointer;
+}
+
+#bluetooth button {
+    background-color: #f2f0ec;
+    border: 1px solid #D3B3F2;
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    color: #858585;
+    cursor: pointer;
+}
+
+/* Champ "Nom appareil" */
+#pop-up_add_item #nomAppareil {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 16px;
+    margin-bottom: 18px;
+    border-radius: 100px;
+    background-color: #f2f0ec;
+    border: 1px solid #858585;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333333;
+}
+
+/* Conteneur des boutons Annuler / Valider */
+#pop-up_add_item > div:last-of-type {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Bouton Annuler */
+#close_pop-up_add_item {
+    flex: 1;
+    padding: 9px 15px;
+    border-radius: 100px;
+    border: 1px solid #858585;
+    background-color: #f2f0ec;
+    color: #858585;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#validation {
+    flex: 1;
+    padding: 9px 15px;
+    border-radius: 100px;
+    border: none;
+    background-color: #D3B3F2;
+    color: #858585;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-return {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 5px 0;
+    text-decoration: none;
+}
+
+.btn-return img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* Page Parametres Langues */
+
+#langage_body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #F5F3F0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.btn-return {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 5px 0;
+    text-decoration: none;
+}
+
+.btn-return img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+#langage_body h1 {
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Fredoka', sans-serif;
+    color: #D3B3F2;
+    margin-bottom: 30px;
+}
+
+#langage_body form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+#select_langage {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+#select_langage label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #858585;
+    margin: 0;
+}
+
+#select_langage select {
+    outline: none;
+    border: 2px solid #D3B3F2;
+    border-radius: 99px;
+    background-color: #F5F3F0;
+    padding: 6px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+#validation_langage {
+    align-self: center;
+    padding: 10px 28px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #7A7A7A;
+    background-color: #D3B3F2;
+    border: none;
+    border-radius: 99px;
+    cursor: pointer;
+}
+
+/* Page Parametres FAQ */
+
+#faq_body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #F5F3F0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.btn-return {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 5px 0;
+    text-decoration: none;
+}
+
+.btn-return img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+#faq_body h1 {
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Fredoka', sans-serif;
+    color: #D3B3F2;
+    margin-bottom: 20px;
+}
+
+.faq-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.faq-search input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 8px 14px;
+    border: 2px solid #D3B3F2;
+    border-radius: 99px;
+    background-color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.faq-search button {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 99px;
+    background-color: #D3B3F2;
+    color: #7A7A7A;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq-search button:hover {
+    background-color: #C39BE9;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.faq-item {
+    background-color: #FFFFFF;
+    border: 2px solid #D3B3F2;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.faq-item summary {
+    font-weight: 600;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    font-size: 18px;
+    color: #D3B3F2;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+}
+
+.faq-item p {
+    margin: 10px 0 0 0;
+    font-size: 13px;
+    color: #858585;
+    line-height: 1.5;
+}
+
+.faq-empty {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #858585;
+    text-align: center;
+}
+
+#faq_question{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    margin-left: 15px;
+}
+
+#faq_body h2 {
+    color: #858585;
+    font-family: 'Poppins', sans-serif;
+    font-size: 25px;
+}
+
+#faq_question button {
+    align-self: center;
+    padding: 8px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #7A7A7A;
+    background-color: #D3B3F2;
+    border: none;
+    border-radius: 99px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+
+/* Page Parametres Notifications */
+
+#notification_body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #F5F3F0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+#notification_body h1 {
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Fredoka', sans-serif;
+    color: #D3B3F2;
+    margin-bottom: 30px;
+}
+
+#notification_body form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 340px;
+}
+
+.notif-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #FFFFFF;
+    border: 2px solid #D3B3F2;
+    border-radius: 99px;
+    box-sizing: border-box;
+}
+
+.notif-row label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #555;
+    cursor: pointer;
+}
+
+.notif-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #D3B3F2;
+    cursor: pointer;
+}
+
+#notification_body button[type="submit"] {
+    margin-top: 16px;
+    padding: 10px 28px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #7A7A7A;
+    background-color: #D3B3F2;
+    border: none;
+    border-radius: 99px;
+    cursor: pointer;
+}
+
+#notification_body button[type="submit"]:hover {
+    background-color: #C39BE9;
+}
+
+
+
+
+
+
+
+

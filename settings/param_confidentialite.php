@@ -1,106 +1,52 @@
-<?php
+<?php require_once __DIR__ . '/../includes/header.php'; ?>
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+    <div id="confidentiality_body">
+        <a href="parametres.php" class="btn-return">
+            <img src="../style/icons/settings/return.svg" alt="Retour">
+        </a>
+        <h1>Paramètres du compte</h1>
 
-require_once ('../database/functions_database.php');
+        <?php if (!empty($erreur)): ?>
+            <p class="msg-erreur"><?= htmlspecialchars($erreur) ?></p>
+        <?php endif; ?>
 
-$erreur = null;
-$succes =null;
+        <?php if (!empty($succes)): ?>
+            <p class="msg-succes"><?= htmlspecialchars($succes) ?></p>
+        <?php endif; ?>
 
+        <div class="settings_card">
+            <h2>Modifier mon adresse mail</h2>
+            <form method="POST">
+                <input type="hidden" name="action" value="modifier_email">
+                <label for="nv_email">Nouvelle adresse mail :</label>
+                <input type="email" id="nv_email" name="nv_email" placeholder="exemple@mail.com" required>
+                <button type="submit" class="settings_submit">Valider</button>
+            </form>
+        </div>
 
-$userId = $_SESSION['user']['id'] ?? null;
+        <hr>
 
-if (!$userId) {
-    header('Location: ../login.php');
-    exit();
-}
+        <div class="settings_card">
+            <h2>Modifier le mot de passe</h2>
+            <form method="POST">
+                <input type="hidden" name="action" value="modifier_mdp">
+                <label for="mdp">Mot de passe actuel :</label>
+                <input type="password" id="mdp" name="mdp" placeholder="••••••••" required>
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $action = $_POST['action'] ?? '';
+                <label for="nv_mdp">Nouveau mot de passe :</label>
+                <input type="password" id="nv_mdp" name="nv_mdp" placeholder="••••••••" required>
 
-        switch ($action) {
-            case 'modifier_email':
-                $email = trim($_POST['nv_email'] ?? '');
+                <button type="submit" class="settings_submit">Valider</button>
+            </form>
+        </div>
 
-                if(!empty($email)){
-                    $erreur = modifierEmail($userId, $email);
-                    if(!$erreur){
-                        $_SESSION['user']['email'] = $email;
-                        $succes = "Adresse email mise à jour avec succès";
-                    }
-                }else{
-                    $erreur = "Veuillez remplir tous les champs";
-                }
+        <hr>
 
-                break;
-
-            case 'modifier_mdp':
-                $mdp = $_POST['mdp'] ?? '';
-                $nvMdp = $_POST['nv_mdp'] ?? '';
-
-                if(!empty($mdp) && !empty($nvMdp)){
-                    $erreur = modifierMdp($userId, $mdp, $nvMdp);
-                    if(!$erreur){
-                        $succes = "Mot de passe mis à jour avec succès";
-                    }
-                }else{
-                    $erreur = "Veuillez remplir tous les champs";
-                }
-
-                break;
-
-            case 'supp_compte':
-                suppUtilisateur($userId);
-                header('Location: ../login.php');
-                exit();
-        }
-    }
-
-
-?>
-
-<?php require_once ('header.php'); ?>
-
-<?php if (!empty($erreur)): ?>
-    <p style="color: red;"><?= htmlspecialchars($erreur) ?></p>
-<?php endif; ?>
-
-<?php if (!empty($succes)): ?>
-    <p style="color: green;"><?= htmlspecialchars($succes) ?></p>
-<?php endif; ?>
-
-<button type="button">Modifier mon adresse mail</button>
-<form method="POST">
-    <div>
-        <input type="hidden" name="action" value="modifier_email">
-        <label for="nv_email">Saisir la nouvelle adresse mail</label>
-        <input type="text" name="nv_email" value="">
-        <button type="submit">Valider</button>
+        <!-- Bloc Supprimer le compte -->
+        <form method="POST" class="delete_form" onsubmit="return confirm('Voulez-vous vraiment supprimer votre compte ?');">
+            <input type="hidden" name="action" value="supp_compte">
+            <button type="submit" id="delete_button">Supprimer le compte</button>
+        </form>
     </div>
-</form>
 
-<button type="button">Modifier le mot de passe</button>
-<form method="POST">
-    <div>
-        <input type="hidden" name="action" value="modifier_mdp"  >
-        <label for="mdp">Mot de passe actuel : </label>
-        <input type="password" name="mdp">
-    </div>
-    <div>
-        <label for="nv_mdp">Nouveau Mot de passe : </label>
-        <input type="password" name="nv_mdp">
-    </div>
-    <button type="submit">Valider</button>
-</form>
-
-<form method="POST">
-    <div>
-        <input type="hidden" name="action" value="supp_compte" >
-        <button type="submit">Supprimer le compte</button>
-    </div>
-</form>
-
-
-<?php require_once ('footer.php'); ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

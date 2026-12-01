@@ -1,10 +1,9 @@
 <?php
-
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-require_once('../database/functions_database.php');
+require_once __DIR__ . '/../database/functions_database.php';
 
 $msgErreur = null;
 
@@ -19,10 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($nom) && !empty($prenom) && !empty($email) && !empty($dateNaissance) && !empty($sexe) && !empty($mdp)) {
         try {
             $dateObj = new DateTime($dateNaissance);
-            $reussite = creerUser($nom, $prenom, $email, $mdp ,$dateObj, $sexe);
+            $reussite = creerUser($nom, $prenom, $email, $mdp, $dateObj, $sexe);
 
             if ($reussite === null) {
-                header('Location: index.php');
+                header('Location: ../index.php');
                 exit();
             } else {
                 $msgErreur = $reussite;
@@ -35,15 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-
-<?php require_once('header.php'); ?>
+<?php require_once __DIR__ . '/../includes/header.php'; ?>
 
 <?php if ($msgErreur): ?>
     <p style="color: red; font-weight: bold;"><?= htmlspecialchars($msgErreur) ?></p>
 <?php endif; ?>
 
-    <h1>Page Inscription</h1>
-
+    <div id="inscription_body">
+        <h1>Inscription</h1>
     <form method="POST">
         <label>Nom :
             <input type="text" name="nom" value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>" required/>
@@ -57,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required/>
         </label>
 
-        <label> Date de Naissance:
+        <label> Date de Naissance :
             <input type="date" name="dateNaissance" value="<?= htmlspecialchars($_POST['dateNaissance'] ?? '') ?>" required/>
         </label>
 
@@ -72,7 +70,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="password" name="mdp" required/>
         </label>
 
+        <label> Confimer Mot de Passe :
+            <input type="password" name="conf_mdp" required/>
+        </label>
+
         <button type="submit">S'INSCRIRE</button>
     </form>
+    </div>
 
-<?php require_once('footer.php'); ?>
+</body>
+</html>
