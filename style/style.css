@@ -80,7 +80,6 @@ body {
         height: 32px;
     }
 
-
     /* Page Calories */
     main h2 {
         text-align: center;
@@ -119,7 +118,7 @@ body {
         margin-top: 30px;
     }
 
-    .meal fieldset, #mealDialog fieldset{
+    .meal fieldset {
         display: flex;
         align-items: center;
         background-color: white;
@@ -129,12 +128,12 @@ body {
         gap: 20px;
     }
 
-    .meal fieldset img, #mealDialog fieldset img {
+    .meal fieldset img {
         width: 40px;
         height: 40px;
     }
 
-    .meal fieldset label, #mealDialog fieldset label {
+    .meal fieldset label {
         flex: 1;
         font-family: 'Poppins', sans-serif;
         text-transform: uppercase;
@@ -142,12 +141,12 @@ body {
         color: #858585;
     }
 
-    .btnAddMeal, .favoriteMeals, #searchExistingMeal {
+    .btnAddMeal, .favoriteMeals {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 40px;
-        height: 40px;
+        width: 45px;
+        height: 45px;
         border: 0;
         border-radius: 50%;
         color: white;
@@ -156,28 +155,22 @@ body {
         text-decoration: none;
     }
 
-    /* Ajout des repas préexistants - Pop-up Calories */
-    .meal-dialog {
-        width: min(92vw, 400px);;
-        height: 84dvh;
-        max-height: 84dvh;
-        border-radius: 12px;
-        background-color: #f5f3f0;
-        padding: 20px 18px;
-        border: none;
+    .btnAddMeal, .favoriteMeals, .btnSelectMeal {
         font-family: 'Poppins', sans-serif;
-        overflow: hidden;
-        box-sizing: border-box;
-        overscroll-behavior: contain;
     }
 
-    .meal-dialog[open]{
+    /* Ajout des repas préexistants */
+    .meal-selector {
         display: flex;
         flex-direction: column;
+        height: calc(100dvh - 70px);
         gap: 15px;
+        padding: 20px 18px;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
     }
 
-    .dialogHeader {
+    .mealSelectorHeader {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -185,7 +178,7 @@ body {
         min-height: 40px;
     }
 
-    .dialogTitle {
+    .mealSelectorTitle {
         text-align: center;
         padding: 0 44px;
         margin: 0;
@@ -195,7 +188,7 @@ body {
         font-family: 'Poppins', sans-serif;
     }
 
-    .btnCloseDialog {
+    .btnCloseMealSelector {
         display: flex;
         justify-content: center;
         align-items: center;
@@ -210,9 +203,10 @@ body {
         top: 50%;
         right: 0;
         transform: translateY(-50%);
+        text-decoration: none;
     }
 
-    .dialogSidebar {
+    .mealSelectorSidebar {
         display: flex;
         align-items: center;
         text-transform: uppercase;
@@ -226,14 +220,16 @@ body {
         padding: 12px 22px;
         background-color: white;
         box-sizing: border-box;
+        text-decoration: none;
+        flex-shrink: 0;
     }
 
-    .dialogSidebarIcon {
+    .mealSelectorSidebarIcon {
         width: 36px;
         height: 36px;
     }
 
-    .dialogSidebar--search input{
+    .mealSelectorSidebar--search input{
         flex: 1;
         border: none;
         background: transparent;
@@ -242,7 +238,7 @@ body {
         font-family: 'Poppins', sans-serif;
     }
 
-    .dialogSidebar--search input::placeholder {
+    .mealSelectorSidebar--search input::placeholder {
         text-transform: uppercase;
         color: #858585;
     }
@@ -255,7 +251,6 @@ body {
         border-radius: 10px;
         background-color: white;
         padding: 14px 6px 14px 14px;
-        margin-top: 5px;
         min-height: 0;
     }
 
@@ -278,15 +273,36 @@ body {
         margin: 0;
         overflow: auto;
         overscroll-behavior: contain;
+        min-height: 0;
+    }
+
+    .mealsScrollMenu > li {
+        flex-shrink: 0;
     }
 
     .mealItem {
+        border: 2px solid transparent;
+        border-radius: 50px;
+        background-color: #f5f3f0;
+    }
+
+    .mealItem[open] {
+        border-radius: 30px;
+        border-color: #D3B3F2;
+    }
+
+    .mealItem[open] .btnSelectMeal {
+        border-color: #D3B3F2;
+        color: #D3B3F2;
+    }
+
+    .mealSummary {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-radius: 50px;
-        background-color: #f5f3f0;
+        gap: 10px;
         padding: 10px 10px 10px 22px;
+        list-style: none;
     }
 
     .mealName {
@@ -307,12 +323,42 @@ body {
         border-radius: 50%;
         background-color: white;
         font-size: 1.2rem;
+        text-decoration: none;
+        flex-shrink: 0;
     }
 
-    /* bloquer le scroll sur la page calorie lorsque la pop-up est ouverte */
-    body:has(.meal-dialog[open]) {
-        overflow: hidden;
-        overscroll-behavior: none;
+    .mealIngredients {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 0 22px 16px;
+        margin: 0;
+        list-style: none;
+    }
+
+    .mealIngredients li {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: #858585;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    #noMealResult {
+        text-align: center;
+        color: #858585;
+        font-size: 0.8rem;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+    }
+
+    .mealsScrollMenu > li:not(.visible) {
+        display: none;
+    }
+
+    #noMealResult:not(.visible) {
+        display: none;
     }
 }
 
