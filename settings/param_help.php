@@ -66,15 +66,19 @@ if ($recherche !== '') {
             <?php endif; ?>
         </div>
 
-        <div id="faq_question">
-            <h2>Poser un Question</h2>
+            <div id="faq_question">
+                <h2>Poser un Question</h2>
 
-            <form method="POST">
-                <select name="question"></select>
-                <textarea name="question" id="question" rows="3" cols="35"></textarea>
-                <button type="submit">Envoyer</button>
-            </form>
-        </div>
+                <form method="POST">
+                    <select name="question">
+                        <option value="connexion">Question</option>
+                        <option value="recommandation">Recommandations</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                    <textarea name="question" id="question" rows="3" cols="35"></textarea>
+                    <button type="submit">Envoyer</button>
+                </form>
+            </div>
     </div>
 
 <?php require_once('../includes/footer.php'); ?>

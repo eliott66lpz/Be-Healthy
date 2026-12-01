@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : dim. 08 nov. 2026 à 17:10
+-- Généré le : mar. 01 déc. 2026 à 09:29
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -20,6 +20,31 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `be_healthy`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `appareil`
+--
+
+DROP TABLE IF EXISTS `appareil`;
+CREATE TABLE IF NOT EXISTS `appareil` (
+  `id_appareil` int NOT NULL AUTO_INCREMENT,
+  `nom` varchar(100) NOT NULL,
+  `id_user` int NOT NULL,
+  PRIMARY KEY (`id_appareil`),
+  KEY `FK_user_appareil` (`id_user`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `appareil`
+--
+
+INSERT INTO `appareil` (`id_appareil`, `nom`, `id_user`) VALUES
+(6, 'Montre1', 3),
+(7, 'Montre2', 3),
+(8, 'Balance1', 3),
+(9, 'Montre444', 3);
 
 -- --------------------------------------------------------
 
@@ -131,6 +156,21 @@ CREATE TABLE IF NOT EXISTS `ligue` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `motdepasseoublie`
+--
+
+DROP TABLE IF EXISTS `motdepasseoublie`;
+CREATE TABLE IF NOT EXISTS `motdepasseoublie` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_user` int NOT NULL,
+  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `dateExpiration` datetime NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `muscle`
 --
 
@@ -157,9 +197,18 @@ CREATE TABLE IF NOT EXISTS `parametres` (
   `connectiviteMontre` tinyint(1) NOT NULL,
   `connectiviteBalance` tinyint(1) NOT NULL,
   `id_user` int DEFAULT NULL,
+  `compteurPas` tinyint(1) NOT NULL DEFAULT '0',
+  `question` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id_param`),
   KEY `FK_user_param` (`id_user`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `parametres`
+--
+
+INSERT INTO `parametres` (`id_param`, `notifHydratation`, `notifSeance`, `notifRepas`, `langue`, `connectiviteMontre`, `connectiviteBalance`, `id_user`, `compteurPas`, `question`) VALUES
+(1, 0, 0, 0, 'fr', 0, 0, 3, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -173,7 +222,7 @@ CREATE TABLE IF NOT EXISTS `repas` (
   `nomRepas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `dateConsommation` date NOT NULL,
   `lienRecetteExterne` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type_repas` enum('petit_dejeuner','dejeuner','diner') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type_repas` enum('petit_dejeuner','dejeuner','diner') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `id_user` int DEFAULT NULL,
   PRIMARY KEY (`id_repas`),
   KEY `FK_iduser_repas` (`id_user`)
@@ -234,20 +283,36 @@ CREATE TABLE IF NOT EXISTS `utilisateur` (
   `nom` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `prenom` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `mdp` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `dateNaissance` date NOT NULL,
+  `google_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `mdp` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `dateNaissance` date DEFAULT NULL,
   `sexe` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `poids` float NOT NULL,
   `taille` float NOT NULL,
   `pointsXP` int NOT NULL,
   `id_ligue` int DEFAULT NULL,
   PRIMARY KEY (`id_user`),
+  UNIQUE KEY `google_id` (`google_id`),
   KEY `FK_user_ligue` (`id_ligue`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `utilisateur`
+--
+
+INSERT INTO `utilisateur` (`id_user`, `nom`, `prenom`, `email`, `google_id`, `mdp`, `dateNaissance`, `sexe`, `poids`, `taille`, `pointsXP`, `id_ligue`) VALUES
+(3, 'lopez', 'Eliott', 'eliott.lopez69@gmail.com', '100141029559622577111', NULL, NULL, 'non-precise', 0, 0, 0, NULL),
+(5, 'ERRABIA', 'Mustafa', 'errabia.mustafa77722@lyon.fr', NULL, '$2y$10$.wNFVVjSeGfueFpGTlgcJe.7a4pAN19fQp6ZJAhOlNcxN93Z4W6PO', '2007-02-02', 'homme', 0, 0, 0, NULL);
 
 --
 -- Contraintes pour les tables déchargées
 --
+
+--
+-- Contraintes pour la table `appareil`
+--
+ALTER TABLE `appareil`
+  ADD CONSTRAINT `FK_user_appareil` FOREIGN KEY (`id_user`) REFERENCES `utilisateur` (`id_user`) ON DELETE CASCADE;
 
 --
 -- Contraintes pour la table `bilanjournalier`
