@@ -24,7 +24,7 @@
                     <!-- breakfast logo -->
                     <img src="/Be-Healthy/style/icons/calorie/breakfast.svg" alt="Logo petit déjeuner">
                     <label>Petit-Déjeuner</label>
-                    <a href="/Be-Healthy/meal/choose-meal.php?type=petit_dejeuner" class="btnAddMeal">+</a>
+                    <a href="/Be-Healthy/meal/meal-selector.php?type=petit_dejeuner" class="btnAddMeal">+</a>
                 </fieldset>
             </div>
 
@@ -33,7 +33,7 @@
                     <!-- lunch logo -->
                     <img src="/Be-Healthy/style/icons/calorie/lunch.svg" alt="Logo déjeuner">
                     <label>Déjeuner</label>
-                    <a href="/Be-Healthy/meal/choose-meal.php?type=dejeuner" class="btnAddMeal">+</a>
+                    <a href="/Be-Healthy/meal/meal-selector.php?type=dejeuner" class="btnAddMeal">+</a>
                 </fieldset>
             </div>
 
@@ -42,7 +42,7 @@
                     <!-- dinner logo -->
                     <img src="/Be-Healthy/style/icons/calorie/dinner.svg" alt="Logo dîner">
                     <label>Dîner</label>
-                    <a href="/Be-Healthy/meal/choose-meal.php?type=diner" class="btnAddMeal">+</a>
+                    <a href="/Be-Healthy/meal/meal-selector.php?type=diner" class="btnAddMeal">+</a>
                 </fieldset>
             </div>
         </div>

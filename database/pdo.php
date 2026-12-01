@@ -4,7 +4,7 @@ function getConnexion(): PDO {
     static $connexion = null;
     if ( $connexion === null) {
         try {
-            $connexion = new PDO('mysql:host=localhost;dbname=Be-Healthy', 'root', '',
+            $connexion = new PDO('mysql:host=localhost;dbname=Be_Healthy', 'root', '',
                 [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
         } catch (Exception $e) {
             die("Erreur connexion à la base de données" . $e->getMessage());
@@ -31,3 +31,4 @@ function getMealsFromType(string $typeOfMeal): array {
 
     return $stmt->fetchAll();
 }
+
