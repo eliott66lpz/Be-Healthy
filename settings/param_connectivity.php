@@ -3,9 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$_SESSION['user'] = [
-        'id' => 3
-];
+$_SESSION['user'] ??= ['id' => 5];
 
 require_once __DIR__ . '/../database/functions_database.php';
 
@@ -25,6 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
         header('Location: ' . $_SERVER['PHP_SELF']);
         exit();
     }
+}
+
+if(isset($_GET['delete']) && $userId !== null){
+    $idAppareil = (int)$_GET['delete'];
+    suppAppareil($idAppareil);
+
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit();
 }
 ?>
 

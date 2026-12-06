@@ -1,4 +1,8 @@
-<?php require_once ('../includes/header.php'); ?>
+<?php require_once ('../includes/header.php');
+
+$_SESSION['user'] ??= ['id' => 5];
+
+?>
 <div id="barre_haut">
     <p></p>
 </div>

@@ -3,6 +3,9 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+$_SESSION['user'] ??= ['id' => 5];
+
 require_once __DIR__ . '/../database/functions_database.php';
 
 $userId = $_SESSION['user']['id'] ?? null;
