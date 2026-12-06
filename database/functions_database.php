@@ -174,6 +174,15 @@ function modifierMdp(int $userId, string $mdp, string $nvMdp): ?string {
         return "Le mot de passe actuel est incorrect.";
     }
 
+    if (
+        strlen($nvMdp) < 8 ||
+        !preg_match('/[a-z]/', $nvMdp) ||
+        !preg_match('/[A-Z]/', $nvMdp) ||
+        !preg_match('/[0-9]/', $nvMdp)
+    ) {
+        return "Le nouveau mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.";
+    }
+
     $nvMdpHash = password_hash($nvMdp, PASSWORD_DEFAULT);
     $update = $connexion->prepare("UPDATE utilisateur SET mdp = :mdp WHERE id_user = :id");
     $update->execute(['mdp' => $nvMdpHash, 'id' => $userId]);

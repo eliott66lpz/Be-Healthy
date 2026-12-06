@@ -306,11 +306,12 @@ body {
     flex-direction: column;
     background-color: #F5F3F0;
     align-items: center;
-    padding-bottom: 30px;
+    padding: 20px 20px 30px 20px;
+    box-sizing: border-box;
 }
 
 #inscription_body form {
-    width: 90%;
+    width: 100%;
     margin: 0 auto;
     display: flex;
     flex-direction: column;

@@ -41,6 +41,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php endif; ?>
 
     <div id="inscription_body">
+        <a href="../login.php" class="btn-return">
+            <img src="../style/icons/settings/return.svg" alt="Retour">
+        </a>
         <h1>Inscription</h1>
     <form method="POST">
         <label>Nom :
@@ -67,7 +70,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </label>
 
         <label> Mot de Passe :
-            <input type="password" name="mdp" required/>
+            <input type="password" name="mdp"
+                   minlength="8"
+                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+                   title="Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre."
+                   required/>
         </label>
 
         <label> Confimer Mot de Passe :

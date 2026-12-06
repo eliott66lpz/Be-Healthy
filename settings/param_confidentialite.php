@@ -95,7 +95,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
                 <input type="password" id="mdp" name="mdp" placeholder="••••••••" required>
 
                 <label for="nv_mdp">Nouveau mot de passe :</label>
-                <input type="password" id="nv_mdp" name="nv_mdp" placeholder="••••••••" required>
+                <input type="password" id="nv_mdp" name="nv_mdp" placeholder="••••••••"
+                       minlength="8"
+                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+                       title="Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre."
+                       required>
 
                 <button type="submit" class="settings_submit">Valider</button>
             </form>
