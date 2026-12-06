@@ -5,7 +5,6 @@ require_once __DIR__ . '/../database/functions_database.php';
 
 $userId = $_SESSION['user']['id'] ?? null;
 
-// Traitement du formulaire au clic sur "Enregistrer"
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
     $hydratation = isset($_POST['notifHydratation']) ? 1 : 0;
     $seance      = isset($_POST['notifSeance']) ? 1 : 0;
@@ -17,7 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
     exit();
 }
 
-// Récupération de l'état actuel des cases pour pré-cocher le formulaire
 $notifs = ($userId !== null) ? getNotifications($userId) : [
     'notifHydratation' => 0,
     'notifSeance'      => 0,

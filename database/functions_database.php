@@ -125,18 +125,32 @@ function connecterOuCreerUserGoogle(string $googleId, string $email, string $pre
 function suppUtilisateur(int $userId): bool {
     $connexion = getConnexion();
 
-    $stmt = $connexion->prepare("DELETE FROM utilisateur WHERE id_user = :userId");
-    $succes = $stmt->execute(['userId' => $userId]);
+    try {
+        $connexion->beginTransaction();
 
-    if ($succes) {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
+        // 1. Supprimer les données liées dans les tables enfants
+        $connexion->prepare("DELETE FROM parametres WHERE id_user = :userId")->execute(['userId' => $userId]);
+        // Si d'autres tables ont une clé étrangère id_user (ex: appareils, seances, repas...), ajoute-les ici
+
+        // 2. Supprimer l'utilisateur
+        $stmt = $connexion->prepare("DELETE FROM utilisateur WHERE id_user = :userId");
+        $succes = $stmt->execute(['userId' => $userId]);
+
+        $connexion->commit();
+
+        if ($succes) {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+            $_SESSION = [];
+            session_destroy();
         }
-        $_SESSION = [];
-        session_destroy();
-    }
 
-    return $succes;
+        return $succes;
+    } catch (PDOException $e) {
+        $connexion->rollBack();
+        return false;
+    }
 }
 
 function modifierMdp(int $userId, string $mdp, string $nvMdp): ?string {
@@ -152,6 +166,15 @@ function modifierMdp(int $userId, string $mdp, string $nvMdp): ?string {
 
     if (!password_verify($mdp, $user['mdp'])) {
         return "Le mot de passe actuel est incorrect.";
+    }
+
+    if (
+        strlen($nvMdp) < 8 ||
+        !preg_match('/[a-z]/', $nvMdp) ||
+        !preg_match('/[A-Z]/', $nvMdp) ||
+        !preg_match('/[0-9]/', $nvMdp)
+    ) {
+        return "Le nouveau mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.";
     }
 
     $nvMdpHash = password_hash($nvMdp, PASSWORD_DEFAULT);
@@ -270,5 +293,31 @@ function updateNotifications(int $userId, int $hydratation, int $seance, int $re
         'seance'      => $seance,
         'repas'       => $repas,
         'userId'      => $userId
+    ]);
+}
+
+function addQuestion(int $userId, String $categorieQues, String $question): void{
+    $questionFinal = $categorieQues . " : " . $question;
+    $connexion = Connexion();
+
+    $check = $connexion->prepare("SELECT id_param FROM parametres WHERE id_user = :userId");
+    $check->execute(['userId' => $userId]);
+
+    if($check->fetch()){
+        $stmt = $connexion->prepare("
+            UPDATE parametres 
+            SET question = :question 
+            WHERE id_user = :userId
+        ");
+    }else {
+        $stmt = $connexion->prepare("
+            INSERT INTO parametres (notifHydratation, notifSeance, notifRepas, langue, connectiviteMontre, connectiviteBalance, compteurPas, question, id_user)
+            VALUES (0, 0, 0, 'fr', 0, 0, 0, :question, :userId)
+        ");
+    }
+
+    $stmt->execute([
+        'question' => $questionFinal,
+        'userId'   => $userId
     ]);
 }

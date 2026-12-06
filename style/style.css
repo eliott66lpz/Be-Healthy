@@ -581,11 +581,12 @@ body {
     flex-direction: column;
     background-color: #F5F3F0;
     align-items: center;
-    padding-bottom: 30px;
+    padding: 20px 20px 30px 20px;
+    box-sizing: border-box;
 }
 
 #inscription_body form {
-    width: 90%;
+    width: 100%;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -1064,7 +1065,7 @@ body {
     cursor: pointer;
 }
 
-/* Page Parametres FAQ */
+/* Page Paramètres - Aide & FAQ */
 
 #faq_body {
     position: relative;
@@ -1072,11 +1073,12 @@ body {
     flex-direction: column;
     align-items: center;
     background-color: #F5F3F0;
-    padding: 20px;
+    padding: 20px 20px 90px 20px;
     min-height: 100vh;
+    box-sizing: border-box;
 }
 
-.btn-return {
+#faq_body .btn-return {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
@@ -1085,7 +1087,7 @@ body {
     text-decoration: none;
 }
 
-.btn-return img {
+#faq_body .btn-return img {
     width: 24px;
     height: 24px;
     display: block;
@@ -1134,6 +1136,7 @@ body {
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .faq-search button:hover {
@@ -1198,22 +1201,69 @@ body {
     text-align: center;
 }
 
-#faq_question{
+/* Bloc Poser une Question */
+
+#faq_question {
     display: flex;
     flex-direction: column;
-    margin-top: 20px;
-    margin-left: 15px;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #E5DFD6;
+    box-sizing: border-box;
 }
 
-#faq_body h2 {
+#faq_question h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 24px;
     color: #858585;
-    font-family: 'Poppins', sans-serif;
-    font-size: 25px;
+    text-align: center;
+    margin: 0 0 16px 0;
 }
 
-#faq_question button {
-    align-self: center;
-    padding: 8px 20px;
+#faq_question form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+#faq_question select {
+    width: 100%;
+    padding: 10px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #555;
+    background-color: #FFFFFF;
+    border: 2px solid #D3B3F2;
+    border-radius: 99px;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+#faq_question textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #555;
+    background-color: #FFFFFF;
+    border: 2px solid #D3B3F2;
+    border-radius: 16px;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+
+#faq_question button[type="submit"] {
+    margin-top: 4px;
+    padding: 10px 28px;
     font-family: 'Poppins', sans-serif;
     font-size: 15px;
     font-weight: 600;
@@ -1222,11 +1272,12 @@ body {
     border: none;
     border-radius: 99px;
     cursor: pointer;
-    margin-top: 20px;
+    transition: background-color 0.2s ease;
 }
 
 
-/* Page Parametres Notifications */
+
+/* Page Paramètres - Notifications */
 
 #notification_body {
     position: relative;
@@ -1236,6 +1287,22 @@ body {
     background-color: #F5F3F0;
     padding: 20px;
     min-height: 100vh;
+    box-sizing: border-box;
+}
+
+#notification_body .btn-return {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 5px 0;
+    text-decoration: none;
+}
+
+#notification_body .btn-return img {
+    width: 24px;
+    height: 24px;
+    display: block;
 }
 
 #notification_body h1 {
@@ -1256,7 +1323,6 @@ body {
     max-width: 340px;
 }
 
-.notif-row,
 #notification_body form > div {
     display: flex;
     align-items: center;
@@ -1269,24 +1335,25 @@ body {
     box-sizing: border-box;
 }
 
-.notif-row label,
 #notification_body form > div label {
     font-family: 'Poppins', sans-serif;
     font-size: 15px;
     font-weight: 500;
     color: #555;
     cursor: pointer;
+    margin: 0;
 }
 
-.notif-row input[type="checkbox"],
 #notification_body form > div input[type="checkbox"] {
     width: 18px;
     height: 18px;
     accent-color: #D3B3F2;
     cursor: pointer;
+    margin: 0;
 }
 
 #notification_body button[type="submit"] {
+    align-self: center;
     margin-top: 16px;
     padding: 10px 28px;
     font-family: 'Poppins', sans-serif;
@@ -1297,8 +1364,77 @@ body {
     border: none;
     border-radius: 99px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-#notification_body button[type="submit"]:hover {
-    background-color: #C39BE9;
+/* Message d'erreur / succès */
+
+.msg-erreur{
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    color: red;
+    font-weight: bold;
 }
+
+.msg-succes {
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    color: green;
+    font-weight: bold;
+}
+
+
+/* Page Accueil */
+
+/* Calendrier */
+
+#cldBoite{
+    width: 100%;
+    height: 82%;
+    background-color: rgb(143, 143, 143);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#jours{
+    width: 100%;
+    height: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.jours{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:white;
+    font-size: 18px;
+}
+
+.semaine{
+    width: 100%;
+    height: 15%;
+    display: flex;
+    align-items: center;
+}
+
+.case{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.1s;
+    color: white;
+    margin: 0;
+    font-size: 19px;
+}
+
+.case:hover {
+    background-color: rgb(110, 110, 110);
+}
+

@@ -1,25 +1,35 @@
 <?php require_once __DIR__ . '/../config/init.php'; ?>
+
 <?php
-requireLogin();
-require_once __DIR__ . '/../database/functions_database.php';
+    require_once __DIR__ .
+    requireLogin();
+    require_once __DIR__ . '/../database/functions_database.php';
 
-$nomAppareil = null;
-$userId = $_SESSION['user']['id'] ?? null;
+    $nomAppareil = null;
+    $userId = $_SESSION['user']['id'] ?? null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
-    if (isset($_POST['toggle_pas'])) {
-        updateCompteurPas($userId);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
+        if (isset($_POST['toggle_pas'])) {
+            updateCompteurPas($userId);
+            header('Location: ' . $_SERVER['PHP_SELF']);
+            exit();
+        }
+
+        $nomAppareil = trim($_POST['nomAppareil'] ?? '');
+        if (!empty($nomAppareil)) {
+            ajouterAppareil($userId, $nomAppareil);
+            header('Location: ' . $_SERVER['PHP_SELF']);
+            exit();
+        }
+    }
+
+    if(isset($_GET['delete']) && $userId !== null){
+        $idAppareil = (int)$_GET['delete'];
+        suppAppareil($idAppareil);
+
         header('Location: ' . $_SERVER['PHP_SELF']);
         exit();
     }
-
-    $nomAppareil = trim($_POST['nomAppareil'] ?? '');
-    if (!empty($nomAppareil)) {
-        ajouterAppareil($userId, $nomAppareil);
-        header('Location: ' . $_SERVER['PHP_SELF']);
-        exit();
-    }
-}
 ?>
 
 <?php require_once ('../includes/header.php'); ?>
