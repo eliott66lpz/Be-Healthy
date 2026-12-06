@@ -33,10 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
 
-<?php if ($msgErreur): ?>
-    <p style="color: red; font-weight: bold;"><?= htmlspecialchars($msgErreur) ?></p>
-<?php endif; ?>
-
     <div id="inscription_body">
         <h1>Inscription</h1>
     <form method="POST">
@@ -51,6 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label> Adresse-mail :
             <input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required/>
         </label>
+        <?php if ($msgErreur): ?>
+            <p class="msgError""><?= htmlspecialchars($msgErreur) ?></p>
+        <?php endif; ?>
 
         <label> Date de Naissance :
             <input type="date" name="dateNaissance" value="<?= htmlspecialchars($_POST['dateNaissance'] ?? '') ?>" required/>

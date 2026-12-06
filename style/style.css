@@ -360,6 +360,14 @@ body {
         margin: 0;
     }
 
+    .msgError {
+        text-align: center;
+        color: red;
+        font-size: 1rem;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+    }
+
     #confirmSaveMeal {
         text-align: center;
         color: #59CA3F;

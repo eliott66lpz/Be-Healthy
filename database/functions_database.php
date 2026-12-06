@@ -37,6 +37,9 @@ function authentifierUser(string $email, string $mdp): ?string {
     exit();
 }
 
+function checkEmail(string $email): bool {
+    return filter_var($email, FILTER_VALIDATE_EMAIL);
+}
 function creerUser(string $nom, string $prenom, string $email, string $mdp, ?DateTime $dateNaissance, string $sexe): ?string {
     $connexion = getConnexion();
 
@@ -46,6 +49,9 @@ function creerUser(string $nom, string $prenom, string $email, string $mdp, ?Dat
         return "Cette adresse email est déjà utilisée.";
     }
 
+    if( !checkEmail($email) ){
+        return "Adresse email incorrecte.";
+    }
     $hashMdp = password_hash($mdp, PASSWORD_DEFAULT);
     $dateSql = $dateNaissance ? $dateNaissance->format('Y-m-d') : null;
 
