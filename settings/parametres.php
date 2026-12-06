@@ -1,3 +1,6 @@
+<?php require_once __DIR__ . '/../config/init.php';
+    requireLogin();
+?>
 <?php require_once ('../includes/header.php'); ?>
 <div id="barre_haut">
     <p></p>

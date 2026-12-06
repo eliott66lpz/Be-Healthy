@@ -6,8 +6,11 @@ function getConnexion(): PDO {
         try {
             $connexion = new PDO('mysql:host=localhost;dbname=Be_Healthy', 'root', '',
                 [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+            $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        } catch (PDOException $e) {
+            die('Erreur PDO : ' . $e->getMessage());
         } catch (Exception $e) {
-            die("Erreur connexion à la base de données" . $e->getMessage());
+            die('Erreur Générale : ' . $e->getMessage());
         }
     }
     return $connexion;
@@ -30,5 +33,32 @@ function getMealsFromType(string $typeOfMeal): array {
     $stmt->execute();
 
     return $stmt->fetchAll();
+}
+
+
+function saveMeal(int $idUser, string $type, string $date, int $idMeal) : bool {
+    $connexion = getConnexion();
+
+    try {
+        $connexion->beginTransaction();
+        $query = "INSERT INTO repas_consomme (id_user, id_repas, dateConsommation, type_repas) 
+                VALUES(:idUser, :idRepas, :dateConso, :typeRepas);";
+        $stmt = $connexion->prepare($query);
+        $stmt->bindValue(':idUser', $idUser);
+        $stmt->bindValue(':idRepas', $idMeal);
+        $stmt->bindValue(':dateConso', $date);
+        $stmt->bindValue(':typeRepas', $type);
+
+        $stmt->execute();
+        $connexion->commit();
+
+        return true;
+    } catch( PDOException ){
+        if($connexion->inTransaction()){
+            $connexion->rollback();
+        }
+        return false;
+    }
+
 }
 

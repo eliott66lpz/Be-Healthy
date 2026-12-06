@@ -1,4 +1,8 @@
+<?php require_once __DIR__ . '/../config/init.php';
+    requireLogin();
+?>
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
+
 
     <div id="confidentiality_body">
         <a href="parametres.php" class="btn-return">

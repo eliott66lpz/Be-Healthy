@@ -1,5 +1,5 @@
+<?php require_once __DIR__ . '/../config/init.php'; ?>
 <?php
-
     function calculIngredientNutrition(array $ingredient): array {
         $qte = $ingredient['quantite_g'];
         return [
@@ -10,10 +10,14 @@
         ];
     }
 
+    /*
+     * Résultat sous forme :
+     * $meal[id][id] / $meal[id][nom] / $meal[id][total] / $meal[id][ingredients]
+     */
     function formatMealsInfo(array $mealsFromType) : array {
         $meals = [];
         foreach($mealsFromType as $row) {
-            (int) $id = $row['id_repas'];
+            $id = (int) $row['id_repas'];
 
             if( !isset($meals[$id]) ) {
                 $meals[$id] = [
@@ -30,10 +34,11 @@
             }
 
             $nutrition = calculIngredientNutrition($row);
-            $meals[$id]['total']['calories'] += $nutrition['calories'];
-            $meals[$id]['total']['proteines'] += $nutrition['proteines'];
-            $meals[$id]['total']['glucides'] += $nutrition['glucides'];
-            $meals[$id]['total']['lipides'] += $nutrition['lipides'];
+
+            // boucle sur calories, proteines, glucides, lipides
+            foreach( $nutrition as $key => $value){
+                $meals[$id]['total'][$key] += $value;
+            }
 
             $meals[$id]['ingredients'][] =  [
                 'nomIngredient' => $row['nomIngredient'],

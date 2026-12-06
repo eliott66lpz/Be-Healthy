@@ -1,7 +1,5 @@
+<?php require_once __DIR__ . '/../config/init.php'; ?>
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
 require_once('database/functions_database.php');
 
 $jwt = $_POST['credential'] ?? null;

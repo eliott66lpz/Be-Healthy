@@ -1,4 +1,5 @@
 <?php require_once __DIR__ . '/../config/init.php';
+    requireLogin();
 
     $allowedTypes = ['petit_dejeuner', 'dejeuner', 'diner'];
     $type = $_GET['type'] ?? '';
@@ -10,7 +11,7 @@
     $mealsFromType = getMealsFromType($type);
     $meals = formatMealsInfo($mealsFromType);
 
-    $date = date(FORMAT_DB);
+
 
 ?>
 
@@ -38,7 +39,6 @@
 
         <form method="POST" action="/Be-Healthy/meal/calorie.php">
             <input type="hidden" name="type_repas" value="<?= htmlspecialchars($type); ?>">
-            <input type="hidden" name="date" value="<?= htmlspecialchars($date); ?>">
 
             <ul class="mealsScrollMenu">
                 <?php foreach ($meals as $meal): ?>

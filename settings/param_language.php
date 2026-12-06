@@ -1,8 +1,6 @@
+<?php require_once __DIR__ . '/../config/init.php'; ?>
 <?php
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+requireLogin();
 require_once __DIR__ . '/../database/functions_database.php';
 
 $userId = $_SESSION['user']['id'] ?? null;

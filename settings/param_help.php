@@ -1,7 +1,6 @@
+<?php require_once __DIR__ . '/../config/init.php'; ?>
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+    requireLogin();
 
 $faqs = [
     [
@@ -67,7 +66,7 @@ if ($recherche !== '') {
         </div>
 
             <div id="faq_question">
-                <h2>Poser un Question</h2>
+                <h2>Poser une Question</h2>
 
                 <form method="POST">
                     <select name="question">
