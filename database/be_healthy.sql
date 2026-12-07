@@ -77,8 +77,23 @@ CREATE TABLE IF NOT EXISTS `exercice` (
   `difficulte` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `calBrulees` float NOT NULL,
   `lienVideo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id_exercice`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `exercice`
+--
+
+INSERT INTO `exercice` (`id_exercice`, `nomExercice`, `dureeMinutes`, `difficulte`, `calBrulees`, `lienVideo`, `description`) VALUES
+(1, 'Développé Couché', 15, 'Intermédiaire', 120, '', 'Allongé sur un banc, descends la barre jusqu\'à la poitrine puis pousse.'),
+(2, 'Élévation Latérale', 10, 'Débutant', 65, '', 'Lève les haltères sur les côtés jusqu\'à hauteur d\'épaules.'),
+(3, 'Pompes', 10, 'Débutant', 80, '', 'Garde le dos bien droit et fléchis les bras.'),
+(4, 'Curl Biceps', 12, 'Débutant', 75, '', 'Garde les coudes collés au corps et remonte les haltères.'),
+(5, 'Dips', 12, 'Intermédiaire', 95, '', 'Descends entre les barres parallèles puis pousse vers le haut.'),
+(6, 'Crunch Abdominal', 10, 'Débutant', 60, '', 'Enroule le haut du buste sans tirer sur la nuque.'),
+(7, 'Squat', 15, 'Intermédiaire', 110, '', 'Pousse les fesses en arrière et garde les talons au sol.'),
+(8, 'Tractions', 12, 'Intermédiaire', 105, '', 'Tire ton menton au-dessus de la barre.');
 
 -- --------------------------------------------------------
 
@@ -93,6 +108,23 @@ CREATE TABLE IF NOT EXISTS `exercice_muscle` (
   PRIMARY KEY (`id_exercice`,`id_muscle`),
   KEY `id_muscle` (`id_muscle`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `exercice_muscle`
+--
+
+INSERT INTO `exercice_muscle` (`id_exercice`, `id_muscle`) VALUES
+(1, 1),
+(1, 4),
+(2, 15),
+(3, 1),
+(3, 4),
+(4, 3),
+(5, 1),
+(5, 4),
+(6, 6),
+(7, 12),
+(8, 8);
 
 -- --------------------------------------------------------
 
@@ -109,6 +141,20 @@ CREATE TABLE IF NOT EXISTS `favoris_exercice` (
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
+
+--
+-- Structure de la table `favoris_seance`
+--
+
+DROP TABLE IF EXISTS `favoris_seance`;
+CREATE TABLE IF NOT EXISTS `favoris_seance` (
+  `id_user` int NOT NULL,
+  `id_seance` int NOT NULL,
+  PRIMARY KEY (`id_user`,`id_seance`),
+  KEY `id_seance` (`id_seance`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
 
 --
 -- Structure de la table `favoris_repas`
@@ -2856,7 +2902,7 @@ CREATE TABLE IF NOT EXISTS `muscle` (
   `id_muscle` int NOT NULL AUTO_INCREMENT,
   `nomMuscle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`id_muscle`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `muscle`
@@ -2876,7 +2922,8 @@ INSERT INTO `muscle` (`id_muscle`, `nomMuscle`) VALUES
 (11, 'Fessiers'),
 (12, 'Quadriceps'),
 (13, 'Ischio-jambiers'),
-(14, 'Mollets');
+(14, 'Mollets'),
+(15, 'Épaules');
 
 -- --------------------------------------------------------
 
@@ -2910,12 +2957,74 @@ DROP TABLE IF EXISTS `repas`;
 CREATE TABLE IF NOT EXISTS `repas` (
   `id_repas` int NOT NULL AUTO_INCREMENT,
   `nomRepas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `dateConsommation` date DEFAULT NULL,
+  `dateCreation` date DEFAULT NULL COMMENT 'Date de création du repas (par l''utilisateur, null sinon)',
   `type_repas` enum('petit_dejeuner','dejeuner','diner') COLLATE utf8mb4_unicode_ci NOT NULL,
   `id_user` int DEFAULT NULL,
   PRIMARY KEY (`id_repas`),
   KEY `FK_iduser_repas` (`id_user`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `repas`
+--
+
+INSERT INTO `repas` (`id_repas`, `nomRepas`, `dateCreation`, `type_repas`, `id_user`) VALUES
+(1, 'Porridge flocons d\'avoine, banane et miel', NULL, 'petit_dejeuner', NULL),
+(2, 'Tartines pain complet, beurre, confiture et jus d\'orange', NULL, 'petit_dejeuner', NULL),
+(3, 'Fromage blanc 0%, muesli aux fruits et myrtilles', NULL, 'petit_dejeuner', NULL),
+(4, 'Oeufs brouillés, pain de campagne et avocat', NULL, 'petit_dejeuner', NULL),
+(5, 'Tartines pain complet, beurre de cacahuète et banane', NULL, 'petit_dejeuner', NULL),
+(6, 'Croissant, café et jus d\'orange', NULL, 'petit_dejeuner', NULL),
+(7, 'Bowl yaourt à la grecque, miel, amandes et framboises', NULL, 'petit_dejeuner', NULL),
+(8, 'Omelette nature, blanc de dinde et pain complet', NULL, 'petit_dejeuner', NULL),
+(9, 'Pancakes au sirop d\'érable et fraises fraîches', NULL, 'petit_dejeuner', NULL),
+(10, 'Bol de pétales de maïs au lait et pomme', NULL, 'petit_dejeuner', NULL),
+(11, 'Poulet grillé, riz basmati et brocoli vapeur', NULL, 'dejeuner', NULL),
+(12, 'Steak haché 5% MG, pâtes complètes et sauce tomate', NULL, 'dejeuner', NULL),
+(13, 'Saumon vapeur, quinoa et courgettes rôties', NULL, 'dejeuner', NULL),
+(14, 'Pâtes à la bolognaise et emmental râpé', NULL, 'dejeuner', NULL),
+(15, 'Escalope de dinde grillée, patate douce et haricots verts', NULL, 'dejeuner', NULL),
+(16, 'Salade de riz au thon, tomates cerises, maïs et oeuf dur', NULL, 'dejeuner', NULL),
+(17, 'Faux-filet grillé, pommes de terre au four et salade verte', NULL, 'dejeuner', NULL),
+(18, 'Wrap au poulet, avocat, laitue et tomate', NULL, 'dejeuner', NULL),
+(19, 'Bol végétarien lentilles vertes, tofu et carottes vapeur', NULL, 'dejeuner', NULL),
+(20, 'Cabillaud au four, riz complet et épinards', NULL, 'dejeuner', NULL),
+(21, 'Omelette au fromage, salade verte et pain de campagne', NULL, 'diner', NULL),
+(22, 'Cabillaud vapeur, purée de pommes de terre et haricots verts', NULL, 'diner', NULL),
+(23, 'Salade de pâtes au poulet, mozzarella, tomates cerises et pesto', NULL, 'diner', NULL),
+(24, 'Poêlée de crevettes, riz thaï, courgettes et sauce soja', NULL, 'diner', NULL),
+(25, 'Tartines saumon fumé, avocat et fromage frais sur pain de seigle', NULL, 'diner', NULL),
+(26, 'Escalope de dinde, boulgour et poêlée de légumes méditerranéens', NULL, 'diner', NULL),
+(27, 'Salade méditerranéenne pois chiches, feta, concombre et tomates', NULL, 'diner', NULL),
+(28, 'Filet mignon de porc, pommes de terre vapeur et champignons poêlés', NULL, 'diner', NULL),
+(29, 'Wok végétarien tofu fumé, vermicelles de riz et brocoli', NULL, 'diner', NULL),
+(30, 'Assiette légère jambon blanc, oeufs durs, haricots verts et pain complet', NULL, 'diner', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `repas_consomme`
+--
+
+DROP TABLE IF EXISTS `repas_consomme`;
+CREATE TABLE IF NOT EXISTS `repas_consomme` (
+  `id_conso` int NOT NULL AUTO_INCREMENT,
+  `id_user` int NOT NULL,
+  `id_repas` int NOT NULL,
+  `dateConsommation` date NOT NULL,
+  `type_repas` enum('petit_dejeuner','dejeuner','diner') COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id_conso`),
+  UNIQUE KEY `id_conso` (`id_conso`),
+  KEY `FK_repas` (`id_repas`),
+  KEY `FK_user` (`id_user`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `repas_consomme`
+--
+
+INSERT INTO `repas_consomme` (`id_conso`, `id_user`, `id_repas`, `dateConsommation`, `type_repas`) VALUES
+(1, 5, 6, '2026-12-07', 'petit_dejeuner');
 
 -- --------------------------------------------------------
 
@@ -3069,8 +3178,19 @@ CREATE TABLE IF NOT EXISTS `seance` (
   `id_seance` int NOT NULL AUTO_INCREMENT,
   `nomSeance` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `datePrevue` date NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id_seance`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `seance`
+--
+
+INSERT INTO `seance` (`id_seance`, `nomSeance`, `datePrevue`, `description`) VALUES
+(1, 'Pecs & Triceps', '2026-12-02', '4x10 Développé Couché, 3x15 Pompes, 3x12 Dips.'),
+(2, 'Leg Day', '2026-12-04', '4x10 Squat, 3x12 Fentes avant.'),
+(3, 'Haut du Corps', '2026-12-06', '4x10 Développé Couché, 4x12 Élévations Latérales, 4x12 Curl Biceps, 4x8 Tractions.'),
+(4, 'Core & Abs', '2026-12-08', '4x20 Crunch Abdominal, 3x45s Gainage planche.');
 
 -- --------------------------------------------------------
 
@@ -3085,6 +3205,21 @@ CREATE TABLE IF NOT EXISTS `seance_exercice` (
   PRIMARY KEY (`id_seance`,`id_exercice`),
   KEY `id_exercice` (`id_exercice`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `seance_exercice`
+--
+
+INSERT INTO `seance_exercice` (`id_seance`, `id_exercice`) VALUES
+(1, 1),
+(1, 3),
+(1, 5),
+(2, 7),
+(3, 1),
+(3, 2),
+(3, 4),
+(3, 8),
+(4, 6);
 
 -- --------------------------------------------------------
 
