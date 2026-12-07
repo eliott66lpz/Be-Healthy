@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : mar. 01 déc. 2026 à 09:29
+-- Généré le : lun. 07 déc. 2026 à 19:13
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -3265,49 +3265,8 @@ ALTER TABLE `appareil`
   ADD CONSTRAINT `FK_user_appareil` FOREIGN KEY (`id_user`) REFERENCES `utilisateur` (`id_user`) ON DELETE CASCADE;
 
 --
--- Contraintes pour la table `bilanjournalier`
 --
-ALTER TABLE `bilanjournalier`
-  ADD CONSTRAINT `FK_user_bilan` FOREIGN KEY (`id_user`) REFERENCES `utilisateur` (`id_user`);
 
---
--- Contraintes pour la table `favoris_repas`
---
-ALTER TABLE `favoris_repas`
-  ADD CONSTRAINT `favoris_repas_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `utilisateur` (`id_user`) ON DELETE CASCADE,
-  ADD CONSTRAINT `favoris_repas_ibfk_2` FOREIGN KEY (`id_repas`) REFERENCES `repas` (`id_repas`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `parametres`
---
-ALTER TABLE `parametres`
-  ADD CONSTRAINT `FK_user_param` FOREIGN KEY (`id_user`) REFERENCES `utilisateur` (`id_user`);
-
---
--- Contraintes pour la table `repas`
---
-ALTER TABLE `repas`
-  ADD CONSTRAINT `FK_iduser_repas` FOREIGN KEY (`id_user`) REFERENCES `utilisateur` (`id_user`);
-
---
--- Contraintes pour la table `repas_consomme`
---
-ALTER TABLE `repas_consomme`
-  ADD CONSTRAINT `FK_repas` FOREIGN KEY (`id_repas`) REFERENCES `repas` (`id_repas`),
-  ADD CONSTRAINT `FK_user` FOREIGN KEY (`id_user`) REFERENCES `utilisateur` (`id_user`) ON DELETE RESTRICT ON UPDATE RESTRICT;
-
---
--- Contraintes pour la table `repas_ingredient`
---
-ALTER TABLE `repas_ingredient`
-  ADD CONSTRAINT `repas_ingredient_ibfk_1` FOREIGN KEY (`id_repas`) REFERENCES `repas` (`id_repas`),
-  ADD CONSTRAINT `repas_ingredient_ibfk_2` FOREIGN KEY (`id_ingredient`) REFERENCES `ingredient` (`id_ingredient`);
-
---
--- Contraintes pour la table `utilisateur`
---
-ALTER TABLE `utilisateur`
-  ADD CONSTRAINT `FK_user_ligue` FOREIGN KEY (`id_ligue`) REFERENCES `ligue` (`id_ligue`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
