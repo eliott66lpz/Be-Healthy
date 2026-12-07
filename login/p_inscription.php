@@ -1,8 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
+require_once __DIR__ . '/../config/authentification.php';
 require_once __DIR__ . '/../database/functions_database.php';
 
 $msgErreur = null;
@@ -36,10 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
 
-<?php if ($msgErreur): ?>
-    <p style="color: red; font-weight: bold;"><?= htmlspecialchars($msgErreur) ?></p>
-<?php endif; ?>
-
     <div id="inscription_body">
         <a href="../login.php" class="btn-return">
             <img src="../style/icons/settings/return.svg" alt="Retour">
@@ -57,6 +50,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label> Adresse-mail :
             <input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required/>
         </label>
+        <?php if ($msgErreur): ?>
+            <p class="msgError""><?= htmlspecialchars($msgErreur) ?></p>
+        <?php endif; ?>
 
         <label> Date de Naissance :
             <input type="date" name="dateNaissance" value="<?= htmlspecialchars($_POST['dateNaissance'] ?? '') ?>" required/>

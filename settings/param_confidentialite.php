@@ -1,65 +1,63 @@
+<?php require_once __DIR__ . '/../config/init.php';
+    requireLogin();
+?>
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+    require_once __DIR__ . '/../database/functions_database.php';
 
-$_SESSION['user'] ??= ['id' => 5];
+    $userId = $_SESSION['user']['id'] ?? null;
+    $erreur = '';
+    $succes = '';
 
-require_once __DIR__ . '/../database/functions_database.php';
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
+        $action = $_POST['action'] ?? '';
 
-$userId = $_SESSION['user']['id'] ?? null;
-$erreur = '';
-$succes = '';
+        if ($action === 'modifier_email') {
+            $nvEmail = trim($_POST['nv_email'] ?? '');
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId !== null) {
-    $action = $_POST['action'] ?? '';
-
-    if ($action === 'modifier_email') {
-        $nvEmail = trim($_POST['nv_email'] ?? '');
-
-        if (!filter_var($nvEmail, FILTER_VALIDATE_EMAIL)) {
-            $erreur = "Veuillez saisir une adresse email valide.";
-        } else {
-            $resultat = modifierEmail($userId, $nvEmail);
-            if ($resultat === null) {
-                $succes = "Adresse mail mise à jour avec succès.";
-                if (isset($_SESSION['user']['email'])) {
-                    $_SESSION['user']['email'] = $nvEmail;
+            if (!filter_var($nvEmail, FILTER_VALIDATE_EMAIL)) {
+                $erreur = "Veuillez saisir une adresse email valide.";
+            } else {
+                $resultat = modifierEmail($userId, $nvEmail);
+                if ($resultat === null) {
+                    $succes = "Adresse mail mise à jour avec succès.";
+                    if (isset($_SESSION['user']['email'])) {
+                        $_SESSION['user']['email'] = $nvEmail;
+                    }
+                } else {
+                    $erreur = $resultat;
                 }
+            }
+        }
+
+        if ($action === 'modifier_mdp') {
+            $mdp   = $_POST['mdp'] ?? '';
+            $nvMdp = $_POST['nv_mdp'] ?? '';
+
+            if (empty($mdp) || empty($nvMdp)) {
+                $erreur = "Veuillez remplir tous les champs.";
             } else {
-                $erreur = $resultat;
+                $resultat = modifierMdp($userId, $mdp, $nvMdp);
+                if ($resultat === null) {
+                    $succes = "Mot de passe modifié avec succès.";
+                } else {
+                    $erreur = $resultat;
+                }
+            }
+        }
+
+        if ($action === 'supp_compte') {
+            if (suppUtilisateur($userId)) {
+                header('Location: ../login.php');
+                exit();
+            } else {
+                $erreur = "Erreur lors de la suppression du compte.";
             }
         }
     }
-
-    if ($action === 'modifier_mdp') {
-        $mdp   = $_POST['mdp'] ?? '';
-        $nvMdp = $_POST['nv_mdp'] ?? '';
-
-        if (empty($mdp) || empty($nvMdp)) {
-            $erreur = "Veuillez remplir tous les champs.";
-        } else {
-            $resultat = modifierMdp($userId, $mdp, $nvMdp);
-            if ($resultat === null) {
-                $succes = "Mot de passe modifié avec succès.";
-            } else {
-                $erreur = $resultat;
-            }
-        }
-    }
-
-    if ($action === 'supp_compte') {
-        if (suppUtilisateur($userId)) {
-            header('Location: ../login.php');
-            exit();
-        } else {
-            $erreur = "Erreur lors de la suppression du compte.";
-        }
-    }
-}
 ?>
 
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
+
 
     <div id="confidentiality_body">
         <a href="parametres.php" class="btn-return">

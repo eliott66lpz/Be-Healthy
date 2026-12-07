@@ -1,20 +1,8 @@
+<?php require_once __DIR__ . '/../config/init.php'; ?>
 <?php
 
-function Connexion() : PDO {
-    try {
-        $connexion = new PDO('mysql:host=localhost;dbname=be_healthy;charset=utf8', 'root', '');
-        $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $connexion->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        return $connexion;
-    } catch (PDOException $e) {
-        die('Erreur PDO : ' . $e->getMessage());
-    } catch (Exception $e) {
-        die('Erreur Générale : ' . $e->getMessage());
-    }
-}
-
 function authentifierUser(string $email, string $mdp): ?string {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("SELECT * FROM utilisateur WHERE email = :email");
     $stmt->execute(['email' => $email]);
@@ -49,8 +37,11 @@ function authentifierUser(string $email, string $mdp): ?string {
     exit();
 }
 
+function checkEmail(string $email): bool {
+    return filter_var($email, FILTER_VALIDATE_EMAIL);
+}
 function creerUser(string $nom, string $prenom, string $email, string $mdp, ?DateTime $dateNaissance, string $sexe): ?string {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("SELECT id_user FROM utilisateur WHERE email = :email");
     $stmt->execute(['email' => $email]);
@@ -58,6 +49,9 @@ function creerUser(string $nom, string $prenom, string $email, string $mdp, ?Dat
         return "Cette adresse email est déjà utilisée.";
     }
 
+    if( !checkEmail($email) ){
+        return "Adresse email incorrecte.";
+    }
     $hashMdp = password_hash($mdp, PASSWORD_DEFAULT);
     $dateSql = $dateNaissance ? $dateNaissance->format('Y-m-d') : null;
 
@@ -93,7 +87,7 @@ function creerUser(string $nom, string $prenom, string $email, string $mdp, ?Dat
 
 function connecterOuCreerUserGoogle(string $googleId, string $email, string $prenom, string $nom): void
 {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("SELECT * FROM utilisateur WHERE google_id = :gid OR email = :email");
     $stmt->execute(['gid' => $googleId, 'email' => $email]);
@@ -129,7 +123,7 @@ function connecterOuCreerUserGoogle(string $googleId, string $email, string $pre
 }
 
 function suppUtilisateur(int $userId): bool {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     try {
         $connexion->beginTransaction();
@@ -160,7 +154,7 @@ function suppUtilisateur(int $userId): bool {
 }
 
 function modifierMdp(int $userId, string $mdp, string $nvMdp): ?string {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("SELECT mdp FROM utilisateur WHERE id_user = :id");
     $stmt->execute(['id' => $userId]);
@@ -191,7 +185,7 @@ function modifierMdp(int $userId, string $mdp, string $nvMdp): ?string {
 }
 
 function modifierEmail(int $userId, string $nvEmail): ?string {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $check = $connexion->prepare("SELECT id_user FROM utilisateur WHERE email = :email AND id_user != :id");
     $check->execute(['email' => $nvEmail, 'id' => $userId]);
@@ -206,7 +200,7 @@ function modifierEmail(int $userId, string $nvEmail): ?string {
 }
 
 function ajouterAppareil(int $userId, string $nomAppareil): void {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("INSERT INTO appareil (nom, id_user) VALUES (:nomAppareil, :userId)");
     $stmt->execute([
@@ -216,7 +210,7 @@ function ajouterAppareil(int $userId, string $nomAppareil): void {
 }
 
 function getAppareils(int $userId): array {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("SELECT id_appareil, nom FROM appareil WHERE id_user = :userId");
     $stmt->execute(['userId' => $userId]);
@@ -224,26 +218,26 @@ function getAppareils(int $userId): array {
 }
 
 function getCompteurPas(int $userId): int {
-    $connexion = Connexion();
+    $connexion = getConnexion();
     $stmt = $connexion->prepare("SELECT compteurPas FROM parametres WHERE id_user = :userId");
     $stmt->execute(['userId' => $userId]);
     return (int) $stmt->fetchColumn();
 }
 
 function updateCompteurPas(int $userId): void {
-    $connexion = Connexion();
+    $connexion = getConnexion();
     $stmt = $connexion->prepare("UPDATE parametres SET compteurPas = 1 - compteurPas WHERE id_user = :userId");
     $stmt->execute(['userId' => $userId]);
 }
 
 function suppAppareil(int $appareilId):void{
-    $connexion = Connexion();
+    $connexion = getConnexion();
     $stmt = $connexion->prepare("DELETE FROM appareil WHERE id_appareil = :appareilId");
     $stmt->execute(['appareilId'=>$appareilId]);
 }
 
 function getLangage(int $userId): string {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("SELECT langue FROM parametres WHERE id_user = :userId");
     $stmt->execute(['userId' => $userId]);
@@ -254,7 +248,7 @@ function getLangage(int $userId): string {
 }
 
 function getNotifications(int $userId): array {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $stmt = $connexion->prepare("
         SELECT notifHydratation, notifSeance, notifRepas 
@@ -273,7 +267,7 @@ function getNotifications(int $userId): array {
 }
 
 function updateNotifications(int $userId, int $hydratation, int $seance, int $repas): void {
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $check = $connexion->prepare("SELECT id_param FROM parametres WHERE id_user = :userId");
     $check->execute(['userId' => $userId]);

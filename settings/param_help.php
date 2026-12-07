@@ -1,12 +1,8 @@
+<?php require_once __DIR__ . '/../config/init.php'; ?>
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-$_SESSION['user'] ??= ['id' => 5];
+    requireLogin();
 
 require_once __DIR__ . '/../database/functions_database.php';
-
 $faqs = [
         [
                 'question' => 'Comment fonctionnent les couleurs du calendrier ?',
