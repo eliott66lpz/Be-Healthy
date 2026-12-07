@@ -298,7 +298,7 @@ function updateNotifications(int $userId, int $hydratation, int $seance, int $re
 
 function addQuestion(int $userId, String $categorieQues, String $question): void{
     $questionFinal = $categorieQues . " : " . $question;
-    $connexion = Connexion();
+    $connexion = getConnexion();
 
     $check = $connexion->prepare("SELECT id_param FROM parametres WHERE id_user = :userId");
     $check->execute(['userId' => $userId]);
