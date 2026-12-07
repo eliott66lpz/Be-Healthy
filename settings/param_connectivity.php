@@ -1,7 +1,6 @@
 <?php require_once __DIR__ . '/../config/init.php'; ?>
 
 <?php
-    require_once __DIR__ .
     requireLogin();
     require_once __DIR__ . '/../database/functions_database.php';
 

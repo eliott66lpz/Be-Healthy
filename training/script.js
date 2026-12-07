@@ -36,8 +36,8 @@ const detailsExercices = {
 };
 
 // Liste pour mémoriser les favoris (et élément actuellement affiché dans la pop-up)
-const favoris = [];
-const elementActuel = "";
+let favoris = [];
+let elementActuel = "";
 
 // 3. Fonctions pour ouvrir et fermer la pop-up
 function ouvrirPopup(titre, description) {
