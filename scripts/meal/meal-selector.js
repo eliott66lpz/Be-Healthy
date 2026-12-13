@@ -3,6 +3,7 @@ const searchInput = document.getElementById('searchMeal');
 const mealItems = document.querySelectorAll('.mealsScrollMenu > li');
 const noResultText = document.getElementById('noMealResult');
 
+// Supprimer les accents
 function format(text) {
     return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }

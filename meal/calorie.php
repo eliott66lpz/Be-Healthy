@@ -41,37 +41,50 @@
         <?php if ( isset($confirmSaveMeal) ):?>
             <p id="confirmSaveMeal"><?=$confirmSaveMeal?></p>
         <?php endif; ?>
+
+        <div class="date-navigation" id="dateNav">
+            <button type="button" id="btnPrevious" data-day="-1" aria-label="Bouton jour précédent"><</button>
+            <span class="dateText-nav"></span>
+            <button type="button" id="btnNext" data-day="+1" aria-label="Bouton jour suivant">></button>
+        </div>
+
         <div class="meal">
             <div>
-                <fieldset>
+                <fieldset class="mealTypeSection">
                     <!-- breakfast logo -->
-                    <img src="/Be-Healthy/style/icons/calorie/breakfast.svg" alt="Logo petit déjeuner">
+                    <img src="/Be-Healthy/style/icons/calorie/petit_dejeuner.svg" alt="Logo petit déjeuner">
                     <label>Petit-Déjeuner</label>
                     <a href="/Be-Healthy/meal/meal-selector.php?type=petit_dejeuner" class="btnAddMeal">+</a>
                 </fieldset>
             </div>
 
             <div>
-                <fieldset>
+                <fieldset class="mealTypeSection">
                     <!-- lunch logo -->
-                    <img src="/Be-Healthy/style/icons/calorie/lunch.svg" alt="Logo déjeuner">
+                    <img src="/Be-Healthy/style/icons/calorie/dejeuner.svg" alt="Logo déjeuner">
                     <label>Déjeuner</label>
                     <a href="/Be-Healthy/meal/meal-selector.php?type=dejeuner" class="btnAddMeal">+</a>
                 </fieldset>
             </div>
 
             <div>
-                <fieldset>
+                <fieldset class="mealTypeSection">
                     <!-- dinner logo -->
-                    <img src="/Be-Healthy/style/icons/calorie/dinner.svg" alt="Logo dîner">
+                    <img src="/Be-Healthy/style/icons/calorie/diner.svg" alt="Logo dîner">
                     <label>Dîner</label>
                     <a href="/Be-Healthy/meal/meal-selector.php?type=diner" class="btnAddMeal">+</a>
                 </fieldset>
             </div>
+
+            <div id="deleteMealField">
+                <fieldset class="mealTypeSection">
+                    <!-- bin logo -->
+                    <img src="/Be-Healthy/style/icons/calorie/bin.svg" alt="Logo supprimer">
+                    <label>Supprimer repas</label>
+                    <a href="/Be-Healthy/meal/meal-delete.php" class="btnSuppMeal">+</a>
+                </fieldset>
+            </div>
         </div>
-
-
-
     </main>
-
+    <script src="/Be-Healthy/scripts/meal/date-navigation.js"></script>
 <?php require_once __DIR__ . '/../includes/footer.php';?>

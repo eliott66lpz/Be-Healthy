@@ -33,7 +33,7 @@ function authentifierUser(string $email, string $mdp): ?string {
         'pointXP'       => (int)$user['pointXP']
     ];
 
-    header('Location: filesPHP/index.php');
+    header('Location: ./index.php');
     exit();
 }
 

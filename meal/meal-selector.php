@@ -20,7 +20,7 @@
 <main id="mealSelector" class="meal-selector">
     <header class="mealSelectorHeader">
         <h2 class="mealSelectorTitle">Choisir mon repas</h2>
-        <a href="/Be-Healthy/meal/calorie.php" id="closeMealSelector" class="btnCloseMealSelector">X</a>
+        <a href="/Be-Healthy/meal/calorie.php" class="btnCloseMealSelector">X</a>
     </header>
 
     <button type="button" id="btnFavoriteMeals" class="mealSelectorSidebar">
