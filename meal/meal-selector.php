@@ -8,10 +8,8 @@
         exit;
     }
 
-    $mealsFromType = getMealsFromType($type);
-    $meals = formatMealsInfo($mealsFromType);
-
-
+    $mealsUnformatted = getMealsFromType($type);
+    $meals = formatMealsInfo($mealsUnformatted);
 
 ?>
 

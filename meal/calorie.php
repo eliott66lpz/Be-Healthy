@@ -1,15 +1,15 @@
 <?php require_once __DIR__ . '/../config/init.php'; ?>
 <?php
     requireLogin();
+    $date = getSessionDate();
 
     if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['idMeal']) ) {
         $allowedTypes = ['petit_dejeuner', 'dejeuner', 'diner'];
         $type = $_POST['type_repas'] ?? null;
         $idUser = $_SESSION['user']['id'] ?? null;
-        $date = date(FORMAT_DB);
         $mealId = (int) $_POST['idMeal'];
 
-        if ( isConnected() && isset($date) && isset($mealId) && in_array($type, $allowedTypes, true) ){
+        if ( isConnected() && isset($date) && $mealId > 0 && in_array($type, $allowedTypes, true) ){
             if( saveMeal($idUser, $type, $date, $mealId) ) {
                 $_SESSION['confirmSaveMeal'] = "Repas enregistré avec succès.";
             } else {
@@ -42,7 +42,7 @@
             <p id="confirmSaveMeal"><?=$confirmSaveMeal?></p>
         <?php endif; ?>
 
-        <div class="date-navigation" id="dateNav">
+        <div class="date-navigation" id="dateNav" data-date="<?= $date ?>">
             <button type="button" id="btnPrevious" data-day="-1" aria-label="Bouton jour précédent"><</button>
             <span class="dateText-nav"></span>
             <button type="button" id="btnNext" data-day="+1" aria-label="Bouton jour suivant">></button>

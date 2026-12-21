@@ -12,33 +12,28 @@
 
     /*
      * Résultat sous forme :
-     * $meal[id][id] / $meal[id][nom] / $meal[id][total] / $meal[id][ingredients]
+     * $meal[id][idRepas] / $meal[id][nom] / $meal[id][total] / $meal[id][ingredients]
+     *
+     * param nameIdColumn: string => le nom de l'identifiant de la column (id_repas ou id_conso)
      */
-    function formatMealsInfo(array $mealsFromType) : array {
+    function formatMealsInfo(array $rows, string $nameIdColumn = 'id_repas') : array {
         $meals = [];
-        foreach($mealsFromType as $row) {
-            $id = (int) $row['id_repas'];
+        foreach($rows as $row) {
+            $id = (int) $row[$nameIdColumn];
 
             if( !isset($meals[$id]) ) {
                 $meals[$id] = [
-                    'id' => (int) $id,
+                    'id' => (int) $id, // id_repas ou id_conso en fonction de 'nameIdColumn'
+                    'type' => $row['type_repas'] ?? null,
                     'nom' => $row['nomRepas'],
                     'total' => [
                         'calories' => 0,
-                        'proteines' => 0,
-                        'glucides' => 0,
-                        'lipides' => 0,
                     ],
                     'ingredients' => [],
                 ];
             }
 
-            $nutrition = calculIngredientNutrition($row);
-
-            // boucle sur calories, proteines, glucides, lipides
-            foreach( $nutrition as $key => $value){
-                $meals[$id]['total'][$key] += $value;
-            }
+            $meals[$id]['total']['calories'] += (float) $row['quantite_g'] * (float) $row['calories_100g'] / 100;
 
             $meals[$id]['ingredients'][] =  [
                 'nomIngredient' => $row['nomIngredient'],
@@ -46,4 +41,20 @@
             ];
         }
         return $meals;
+    }
+
+    function getValideDate($date) : string {
+        if( is_string($date) ){
+            $validDate = DateTimeImmutable::createFromFormat(FORMAT_DATE_DB, $date);
+
+            // si format $date n'est pas celui attendu en bdd/FORMAT_DATE_DB (ex. 2026-3-33 => 2026-04-02) : date du jour
+            if ( $validDate !== false && $validDate->format(FORMAT_DATE_DB) === $date ){
+                return $date;
+            }
+        }
+        return date(FORMAT_DATE_DB);
+    }
+
+    function getSessionDate() : string {
+        return $_SESSION['date'] ?? date(FORMAT_DATE_DB);
     }

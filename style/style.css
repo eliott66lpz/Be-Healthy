@@ -407,7 +407,7 @@ body {
         margin: 0;
     }
 
-    #confirmSaveMeal {
+    #confirmSaveMeal, #confirmDeleteMeal {
         text-align: center;
         color: #59CA3F;
         font-size: 1.1rem;
@@ -442,7 +442,7 @@ body {
         position: relative;
         border: 2px solid #D3B3F2;
         border-radius: 15px;
-        background-color: #f5f3f0;
+        background-color: white;
         flex-shrink: 0;
     }
 
@@ -453,7 +453,6 @@ body {
         grid-template-columns: 40px 1fr;
         column-gap: 20px;
         padding: 15px 20px;
-        background-color: white;
     }
 
     .meal-deleter .mealItem--empty .mealIcon {
@@ -478,6 +477,7 @@ body {
     }
 
     .meal-deleter .mealName {
+        font-weight: bold;
         padding: 0 20px 8px;
         margin: 0;
     }
@@ -492,6 +492,16 @@ body {
         top: 12px;
         right: 15px;
         padding: 0;
+    }
+
+    /* Message de confirmation/d'erreur */
+    .meal-deleter #confirmDeleteMeal {
+        margin: 0;
+        color: #CA3F42;
+    }
+
+    .meal-delete #confirmDeleteMeal + .date-navigation {
+        margin-top: 0;
     }
 
     .meal-deleter .btnDeleteMeal img {
