@@ -1,5 +1,3 @@
-console.log('date-navigation chargé');
-
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const PATH_SET_DATE = '/Be-Healthy/meal/set-date.php';
 const nav = document.getElementById('dateNav');

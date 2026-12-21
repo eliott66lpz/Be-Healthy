@@ -85,7 +85,7 @@
                             </details>
 
                             <button type="submit" name="idMealConso" value="<?= (int) $meal['id'] ?>" class="btnDeleteMeal" aria-label="Supprimer le repas">
-                                <img src="/Be-Healthy/style/icons/calorie/bin.svg" alt="Logo de suppression d'un repas">
+                                <img src="/Be-Healthy/style/icons/calorie/bin-white.svg" alt="Logo de suppression d'un repas">
                             </button>
 
                         <?php endif; ?>

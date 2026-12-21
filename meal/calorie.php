@@ -79,7 +79,7 @@
             <div id="deleteMealField">
                 <fieldset class="mealTypeSection">
                     <!-- bin logo -->
-                    <img src="/Be-Healthy/style/icons/calorie/bin.svg" alt="Logo supprimer">
+                    <img src="/Be-Healthy/style/icons/calorie/bin-pink.svg" alt="Logo supprimer">
                     <label>Supprimer repas</label>
                     <a href="/Be-Healthy/meal/meal-delete.php" class="btnSuppMeal">+</a>
                 </fieldset>
