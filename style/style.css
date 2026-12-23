@@ -263,6 +263,22 @@ body {
         flex-shrink: 0;
     }
 
+    .mealSelectorActions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .mealSelectorActions .mealSelectorSidebar {
+        flex: 1;
+        min-width: 0;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    #btnFavoriteMeals img, #btnHistoryMeals img {
+        padding-left: 3px;
+    }
+
     .mealSelectorSidebarIcon {
         width: 36px;
         height: 36px;
@@ -358,7 +374,7 @@ body {
         font-family: 'Poppins', sans-serif;
     }
 
-    .btnSelectMeal, .btnDeleteMeal {
+    .btnSelectMeal, .btnDeleteMeal, .btnFavorite {
         display: flex;
         justify-content: center;
         align-items: center;
@@ -371,6 +387,16 @@ body {
         font-size: 1.2rem;
         text-decoration: none;
         flex-shrink: 0;
+    }
+    .btnFavorite {
+        border: none;
+        background: transparent;
+        padding: 0;
+    }
+
+    .btnFavorite img {
+        width: 26px;
+        height: 26px;
     }
 
     .mealIngredients {
@@ -463,6 +489,10 @@ body {
         justify-content: flex-start;
         gap: 20px;
         padding: 15px 70px 10px 20px;
+    }
+
+    .meal-selector .mealSummary {
+        padding-left: 10px;
     }
 
     .meal-deleter .mealHeader {

@@ -31,9 +31,7 @@ function updateDate(date) {
 nav.addEventListener('click', async (event) => {
     const btn = event.target.closest('button[data-day]');
 
-    if(!btn) {
-        return;
-    };
+    if(!btn) return;
 
     const newDate = new Date(currentDate);
     newDate.setDate(currentDate.getDate() + parseInt(btn.dataset.day));

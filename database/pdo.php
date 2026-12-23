@@ -61,7 +61,7 @@ function saveMeal(int $idUser, string $type, string $date, int $idMeal) : bool {
 function deleteMealConsume(int $idConso, int $idUser): bool {
     $connexion = getConnexion();
     try {
-        $stmt = getConnexion()->prepare('DELETE FROM repas_consomme WHERE :idConso = id_conso AND :idUser = id_user');
+        $stmt = $connexion->prepare('DELETE FROM repas_consomme WHERE :idConso = id_conso AND :idUser = id_user;');
 
         $stmt->bindValue(':idConso', $idConso);
         $stmt->bindValue(':idUser', $idUser);
@@ -94,3 +94,36 @@ function getMealsConsume(int $idUser, string $date) : array {
     return $stmt->fetchAll();
 }
 
+function setFavoriteMeal($idUser, $idMeal): bool {
+    $connexion = getConnexion();
+
+    try {
+        $stmt = $connexion->prepare('INSERT INTO favoris_repas (id_user, id_repas) VALUES(:idUser, :idMeal);');
+
+        $stmt->bindValue(':idUser', $idUser);
+        $stmt->bindValue(':idMeal', $idMeal);
+        $stmt->execute();
+
+        return true;
+    } catch ( PDOException ){
+        erreur_log('deleteMealConsume : ' . $e->getMessage());
+        return false;
+    }
+}
+
+function unsetFavoriteMeal($idUser, $idMeal): bool {
+    $connexion = getConnexion();
+
+    try {
+        $stmt = $connexion->prepare('DELETE FROM favoris_repas WHERE :idUser = id_user AND :idMeal = id_repas;');
+
+        $stmt->bindValue(':idUser', $idUser);
+        $stmt->bindValue(':idMeal', $idMeal);
+        $stmt->execute();
+
+        return true;
+    } catch ( PDOException ){
+        erreur_log('deleteMealConsume : ' . $e->getMessage());
+        return false;
+    }
+}
