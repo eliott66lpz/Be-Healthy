@@ -1,5 +1,5 @@
 <?php
-/* Fichier où seront placées les fonctions relatives aux requêtes en base de données */
+/* Fichier où seront placés les fonctions relatives aux requêtes en base de données */
 function getConnexion(): PDO {
     static $connexion = null;
     if ( $connexion === null) {
@@ -20,7 +20,7 @@ function getConnexion(): PDO {
 function getMealsFromType(string $typeOfMeal): array {
     $query = "SELECT r.id_repas, r.nomRepas, 
        ri.quantite_g,
-       i.nomIngredient, i.calories_100g, i.proteines_100g, i.lipides_100g, i.glucides_100g
+       i.nomIngredient, i.calories_100g
                 FROM repas r
                 JOIN repas_ingredient ri ON ri.id_repas = r.id_repas 
                 JOIN ingredient i ON i.id_ingredient = ri.id_ingredient 
@@ -40,7 +40,6 @@ function saveMeal(int $idUser, string $type, string $date, int $idMeal) : bool {
     $connexion = getConnexion();
 
     try {
-        $connexion->beginTransaction();
         $query = "INSERT INTO repas_consomme (id_user, id_repas, dateConsommation, type_repas) 
                 VALUES(:idUser, :idRepas, :dateConso, :typeRepas);";
         $stmt = $connexion->prepare($query);
@@ -50,15 +49,81 @@ function saveMeal(int $idUser, string $type, string $date, int $idMeal) : bool {
         $stmt->bindValue(':typeRepas', $type);
 
         $stmt->execute();
-        $connexion->commit();
 
         return true;
-    } catch( PDOException ){
-        if($connexion->inTransaction()){
-            $connexion->rollback();
-        }
+    } catch( PDOException $e ){
+        erreur_log('saveMeal : ' . $e->getMessage());
         return false;
     }
 
 }
 
+function deleteMealConsume(int $idConso, int $idUser): bool {
+    $connexion = getConnexion();
+    try {
+        $stmt = $connexion->prepare('DELETE FROM repas_consomme WHERE :idConso = id_conso AND :idUser = id_user;');
+
+        $stmt->bindValue(':idConso', $idConso);
+        $stmt->bindValue(':idUser', $idUser);
+        $stmt->execute();
+
+        return true;
+    } catch ( PDOException $e ) {
+        erreur_log('deleteMealConsume : ' . $e->getMessage());
+        return false;
+    }
+}
+
+function getMealsConsume(int $idUser, string $date) : array {
+    $query = "SELECT rc.id_conso, rc.type_repas,
+       r.nomRepas,
+       ri.quantite_g,
+       i.nomIngredient, i.calories_100g
+       FROM repas_consomme rc
+           JOIN repas r ON rc.id_repas = r.id_repas
+           JOIN repas_ingredient ri ON ri.id_repas = r.id_repas
+           JOIN ingredient i ON i.id_ingredient = ri.id_ingredient
+       WHERE rc.id_user = :idUser AND rc.dateConsommation = :date
+       ORDER BY rc.type_repas, i.nomIngredient;
+       ";
+    $stmt = getConnexion()->prepare($query);
+    $stmt->bindValue(":idUser", $idUser);
+    $stmt->bindValue(":date", $date);
+    $stmt->execute();
+
+    return $stmt->fetchAll();
+}
+
+function setFavoriteMeal($idUser, $idMeal): bool {
+    $connexion = getConnexion();
+
+    try {
+        $stmt = $connexion->prepare('INSERT INTO favoris_repas (id_user, id_repas) VALUES(:idUser, :idMeal);');
+
+        $stmt->bindValue(':idUser', $idUser);
+        $stmt->bindValue(':idMeal', $idMeal);
+        $stmt->execute();
+
+        return true;
+    } catch ( PDOException ){
+        erreur_log('deleteMealConsume : ' . $e->getMessage());
+        return false;
+    }
+}
+
+function unsetFavoriteMeal($idUser, $idMeal): bool {
+    $connexion = getConnexion();
+
+    try {
+        $stmt = $connexion->prepare('DELETE FROM favoris_repas WHERE :idUser = id_user AND :idMeal = id_repas;');
+
+        $stmt->bindValue(':idUser', $idUser);
+        $stmt->bindValue(':idMeal', $idMeal);
+        $stmt->execute();
+
+        return true;
+    } catch ( PDOException ){
+        erreur_log('deleteMealConsume : ' . $e->getMessage());
+        return false;
+    }
+}

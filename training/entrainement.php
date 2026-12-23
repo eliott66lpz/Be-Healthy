@@ -50,7 +50,7 @@
 
     <!-- Visuel du corps humain -->
     <div class="body-wrapper">
-        <img src="../image/corps.PNG" alt="Corps humain interactif" class="body-image">
+        <img src="../pictures/corps.PNG" alt="Corps humain interactif" class="body-image">
     </div>
 
     <!-- Bouton VOIR SÉANCES -->

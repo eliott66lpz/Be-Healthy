@@ -8,10 +8,8 @@
         exit;
     }
 
-    $mealsFromType = getMealsFromType($type);
-    $meals = formatMealsInfo($mealsFromType);
-
-
+    $mealsUnformatted = getMealsFromType($type);
+    $meals = formatMealsInfo($mealsUnformatted);
 
 ?>
 
@@ -20,13 +18,20 @@
 <main id="mealSelector" class="meal-selector">
     <header class="mealSelectorHeader">
         <h2 class="mealSelectorTitle">Choisir mon repas</h2>
-        <a href="/Be-Healthy/meal/calorie.php" id="closeMealSelector" class="btnCloseMealSelector">X</a>
+        <a href="/Be-Healthy/meal/calorie.php" class="btnCloseMealSelector">X</a>
     </header>
 
-    <button type="button" id="btnFavoriteMeals" class="mealSelectorSidebar">
-        <img src="/Be-Healthy/style/icons/calorie/favorite.svg" alt="Logo repas favoris" class="mealSelectorSidebarIcon">
-        <span>Mes repas</span>
-    </button>
+    <div class="mealSelectorActions">
+        <button type="button" id="btnFavoriteMeals" class="mealSelectorSidebar">
+            <img src="/Be-Healthy/style/icons/calorie/favorite-fill.svg" alt="Logo repas favoris" class="mealSelectorSidebarIcon">
+            <span>FAVORIS</span>
+        </button>
+        <button type="button" id="btnHistoryMeals" class="mealSelectorSidebar">
+            <img src="/Be-Healthy/style/icons/calorie/history.svg" alt="Logo repas favoris" class="mealSelectorSidebarIcon">
+            <span>HISTORIQUE</span>
+        </button>
+    </div>
+
 
     <label class="mealSelectorSidebar mealSelectorSidebar--search" for="searchMeal">
         <img src="/Be-Healthy/style/icons/calorie/search.svg" alt="Loupe de recherche" class="mealSelectorSidebarIcon">
@@ -45,6 +50,9 @@
                     <li class="visible">
                         <details class="mealItem">
                             <summary class="mealSummary">
+                                <button type="button" class="btnFavorite" data-pressed="<?= empty($meal['favorites']) ? 'false' : 'true' ?>">
+                                    <img src="/Be-Healthy/style/icons/calorie/<?= empty($meal['favorites']) ? 'favorite' : 'favorite-fill'?>.svg" alt="Logo repas favoris">
+                                </button>
                                 <span class="mealName"><?= htmlspecialchars($meal['nom']) ?></span>
                                 <button type="submit" name="idMeal" value="<?= $meal['id'] ?>" class="btnSelectMeal">+</button>
                             </summary>

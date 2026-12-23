@@ -6,7 +6,7 @@ ini_set(option:'display_startup_errors', value: 1);
 error_reporting(error_level: E_ALL);
 
 date_default_timezone_set('Europe/Paris');
-const FORMAT_DB = 'Y-m-d H:i:s';
+const FORMAT_DATE_DB = "Y-m-d";
 const FORMAT_DISPLAY = 'd/m/Y';
 
 require_once __DIR__ . '/authentification.php';

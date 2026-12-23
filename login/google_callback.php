@@ -23,7 +23,7 @@ if (count($parties) === 3) {
 
     if ($googleId && $email) {
         connecterOuCreerUserGoogle($googleId, $email, $prenom, $nom);
-        header('Location: filesPHP/index.php');
+        header('Location: ./index.php');
         exit();
     }
 }
