@@ -1,89 +1,83 @@
-<?php require_once __DIR__ . '/config/init.php';
-    requireLogin();
+<?php
+require_once __DIR__ . '/config/init.php';
+requireLogin();
+require_once __DIR__ . '/includes/header.php';
 ?>
-<?php require_once __DIR__ . '/includes/header.php'; ?>
-    <h1>Accueil</h1>
-
-    <section id="cld">
-        <section id="enTeteCld">
-            <h1 id="cldT">JANVIER</h1>
-            <section id="avantEtApres">
-                <button id="avant" class="cldBtn"><</button>
-                <button id="apres" class="cldBtn">></button>
+    <div id="index_body">
+        <div class="calendar">
+            <header>
+                <h3></h3>
+                <nav>
+                    <button id="prev"></button>
+                    <button id="next"></button>
+                </nav>
+            </header>
+            <section>
+                <ul class="days">
+                    <li>Dim</li>
+                    <li>Lun</li>
+                    <li>Mar</li>
+                    <li>Mer</li>
+                    <li>Jeu</li>
+                    <li>Ven</li>
+                    <li>Sam</li>
+                </ul>
+                <ul class="dates"></ul>
             </section>
-        </section>
+        </div>
+    </div>
 
-        <section id="cldBoite">
-            <div id="jours">
-                <div class="jours">lun</div>
-                <div class="jours">mar</div>
-                <div class="jours">mer</div>
-                <div class="jours">jeu</div>
-                <div class="jours">ven</div>
-                <div class="jours">sam</div>
-                <div class="jours">dim</div>
+    <div id="infosCorps">
+        <div id="marcheInfos">
+            <div class="titleInfos">
+                <img src="style/icons/index/runningMan.svg" alt="Marche">
+                <h2>Marche</h2>
             </div>
-
-            <div id="semaine1" class="semaine">
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
+            <div class="progress-bar">
+                <div class="progress-fill marche" style="width: 19%;"></div>
             </div>
-
-            <div id="semaine2" class="semaine">
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
+            <div class="gridChiffres">
+                <p class="dayTotal">1872</p>
+                <p class="percent">19%</p>
+                <p class="dayGoal">/ 10 000 pas</p>
             </div>
+        </div>
 
-            <div id="semaine3" class="semaine">
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
+        <div id="caloriesInfos">
+            <div class="titleInfos">
+                <img src="style/icons/index/apple.svg" alt="Calories">
+                <h2>Calories</h2>
             </div>
-
-            <div id="semaine4" class="semaine">
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
+            <div class="progress-bar">
+                <div class="progress-fill calories" style="width: 62%;"></div>
             </div>
-
-            <div id="semaine5" class="semaine">
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
+            <div class="gridChiffres">
+                <p class="dayTotal">1872</p>
+                <p class="percent">62%</p>
+                <p class="dayGoal">/ 3000 kcal</p>
             </div>
+        </div>
 
-            <div id="semaine6" class="semaine">
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
-                <div class="jours"></div>
+        <div id="batterieCorporelleInfos">
+            <div class="titleInfos">
+                <img src="style/icons/index/batteryHeart.svg" alt="Batterie corporelle">
+                <h2>Batterie Corporelle</h2>
             </div>
-        </section>
-    </section>
+            <div class="progress-bar">
+                <div class="progress-fill batterie" style="width: 64%;"></div>
+            </div>
+            <p id="bcChiffre">64 / 100</p>
+        </div>
 
+        <p id="expJ"><strong>EXP</strong> JOURNALIERE</p>
+
+        <div id="expJournaliereInfos">
+            <div class="xp-bar">
+                <div class="xp-fill" style="width: 33%;"></div>
+                <span class="xp-text">33% | 500 XP</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/settings/calendar.js" defer></script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

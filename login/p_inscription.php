@@ -11,8 +11,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dateNaissance = $_POST['dateNaissance'] ?? '';
     $sexe          = $_POST['sexe'] ?? '';
     $mdp           = $_POST['mdp'] ?? '';
+    $confMdp       = $_POST['conf_mdp'] ?? '';
 
-    if (!empty($nom) && !empty($prenom) && !empty($email) && !empty($dateNaissance) && !empty($sexe) && !empty($mdp)) {
+if (!empty($nom) && !empty($prenom) && !empty($email) && !empty($dateNaissance) && !empty($sexe) && !empty($mdp) && !empty($confMdp)) {
+    if ($mdp === $confMdp) {
         try {
             $dateObj = new DateTime($dateNaissance);
             $reussite = creerUser($nom, $prenom, $email, $mdp, $dateObj, $sexe);
@@ -27,8 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $msgErreur = "Le format de date de naissance est invalide";
         }
     } else {
-        $msgErreur = "Veuillez remplir tous les champs";
+        $msgErreur = "Les mots de passe ne correspondent pas";
     }
+} else {
+    $msgErreur = "Veuillez remplir tous les champs";
+}
 }
 ?>
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
@@ -73,13 +78,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                    required/>
         </label>
 
-        <label> Confimer Mot de Passe :
+        <label> Confirmer Mot de Passe :
             <input type="password" name="conf_mdp" required/>
         </label>
 
         <button type="submit">S'INSCRIRE</button>
     </form>
     </div>
-
-</body>
-</html>
+    <?php require_once __DIR__ . '/../includes/footer.php'; ?>
