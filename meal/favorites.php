@@ -18,20 +18,6 @@
             $mealsByType[$meal['type']][] = $meal;
         }
     }
-
-    if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['idMealConso']) ) {
-        $idConsoDelete = $_POST['idMealConso'];
-        if ( deleteMealConsume($idConsoDelete, $idUser) ) {
-            $_SESSION['confirmUnsetFavorite'] = "Repas supprimé des favoris avec succès.";
-        } else {
-            $_SESSION['confirmUnsetFavorite'] = "Erreur durant la suppression du repas des favoris.";
-        }
-        header("Location: meal-delete.php");
-        exit(0);
-    }
-
-    $confirmUnsetFavorite = $_SESSION['confirmUnsetFavorite'] ?? null;
-    unset($_SESSION['confirmUnsetFavorite']);
 ?>
 
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
