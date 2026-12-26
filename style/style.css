@@ -476,6 +476,7 @@ body {
         grid-template-columns: 40px 1fr;
         column-gap: 20px;
         padding: 15px 20px;
+        border: none;
     }
 
     .meal-deleter .mealItem--empty .mealIcon {
@@ -499,7 +500,6 @@ body {
 
     .meal-deleter {
         font-size: 0.8rem;
-        color: #D1D0D0;
     }
 
     .meal-deleter .mealName, .meal-favorite .mealName {
@@ -608,7 +608,6 @@ body {
     }
 
     .meal-favorite details[open] .btnSelectMeal {
-        color: #D3B3F2;
         border-color: #D3B3F2;
         font-size: 1.6rem;
     }
