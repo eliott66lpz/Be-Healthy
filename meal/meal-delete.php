@@ -1,6 +1,6 @@
 <?php require_once __DIR__ . '/../config/init.php';
     requireLogin();
-    $idUser = (int) $_SESSION['user']['id'] ?? null;
+    $idUser = getUser();
     $date = getSessionDate();
 
     $mealsType = [
@@ -23,7 +23,7 @@
             $_SESSION['confirmDeleteMeal'] = "Erreur durant la suppression du repas.";
         }
         header("Location: meal-delete.php");
-        exit;
+        exit(0);
     }
 
     $confirmDeleteMeal = $_SESSION['confirmDeleteMeal'] ?? null;
@@ -33,13 +33,13 @@
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
 
     <main id="mealDeleter" class="meal-deleter">
-        <header class="deleteMealHeader">
-            <h2 class="deleteMealTitle">Supprimer un repas</h2>
-            <a href="/Be-Healthy/meal/calorie.php" class="btnCloseDeleterSelector">X</a>
+        <header class="mealPageHeader">
+            <h2 class="mealPageTitle">Supprimer un repas</h2>
+            <a href="/Be-Healthy/meal/calorie.php" class="btnCloseMealPage">X</a>
         </header>
 
         <?php if ( isset($confirmDeleteMeal) ):?>
-            <p id="confirmDeleteMeal"><?=$confirmDeleteMeal?></p>
+            <p id="confirmationMsg"><?=$confirmDeleteMeal?></p>
         <?php endif; ?>
 
         <div class="date-navigation" id="dateNav" data-date="<?= $date ?>">
@@ -60,7 +60,7 @@
                             <span class="mealType"><?= htmlspecialchars($type) ?></span>
                             <span class="mealEmptyText">Aucun repas complété.</span>
                         <?php else: ?>
-                            <details class="mealDetails">
+                            <details class="mealItem">
                                 <summary class="mealSummary">
                                     <img class="mealIcon" src="/Be-Healthy/style/icons/calorie/<?=$key?>.svg" alt="Logo <?=$type?>">
 

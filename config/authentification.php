@@ -12,15 +12,18 @@
     function requireLogin(): void {
         if( !isConnected() ){
             header("Location: /Be-Healthy/login.php");
-            exit;
+            exit(0);
         }
     }
 
     function requireAdmin(): void {
         if( !isAdmin() ) {
             header("Location: /Be-Healthy/login.php");
-            exit;
+            exit(0);
         }
     }
 
+    function getUser() : int {
+        return $_SESSION['user']['id'] ?? null;
+    }
 ?>

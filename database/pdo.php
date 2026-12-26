@@ -94,6 +94,26 @@ function getMealsConsume(int $idUser, string $date) : array {
     return $stmt->fetchAll();
 }
 
+function getFavoritesMealsFromUser(int $idUser) : array {
+    $query = "SELECT fr.id_repas, fr.id_user,
+        r.type_repas, r.nomRepas,
+        ri.quantite_g,
+        i.nomIngredient, i.calories_100g
+        FROM favoris_repas fr
+           JOIN repas r ON fr.id_repas = r.id_repas
+           JOIN repas_ingredient ri ON ri.id_repas = r.id_repas
+           JOIN ingredient i ON i.id_ingredient = ri.id_ingredient
+       WHERE fr.id_user = :idUser
+       ORDER BY r.type_repas, i.nomIngredient;
+       ";
+
+    $stmt = getConnexion()->prepare($query);
+    $stmt->bindValue(':idUser', $idUser);
+    $stmt->execute();
+
+    return $stmt->fetchAll();
+}
+
 function setFavoriteMeal($idUser, $idMeal): bool {
     $connexion = getConnexion();
 
@@ -105,7 +125,7 @@ function setFavoriteMeal($idUser, $idMeal): bool {
         $stmt->execute();
 
         return true;
-    } catch ( PDOException ){
+    } catch ( PDOException $e ){
         erreur_log('deleteMealConsume : ' . $e->getMessage());
         return false;
     }
@@ -122,7 +142,7 @@ function unsetFavoriteMeal($idUser, $idMeal): bool {
         $stmt->execute();
 
         return true;
-    } catch ( PDOException ){
+    } catch ( PDOException $e ){
         erreur_log('deleteMealConsume : ' . $e->getMessage());
         return false;
     }

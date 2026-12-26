@@ -13,7 +13,7 @@
         exit(0);
     }
 
-    $idUser = $_SESSION['user']['id'] ?? null;
+    $idUser = getUser();
     if ( $favorite === 'true' ) {
         setFavoriteMeal($idUser, $idMeal);
     } else {

@@ -6,7 +6,7 @@
     if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['idMeal']) ) {
         $allowedTypes = ['petit_dejeuner', 'dejeuner', 'diner'];
         $type = $_POST['type_repas'] ?? null;
-        $idUser = $_SESSION['user']['id'] ?? null;
+        $idUser = getUser();
         $mealId = (int) $_POST['idMeal'];
 
         if ( isConnected() && isset($date) && $mealId > 0 && in_array($type, $allowedTypes, true) ){
@@ -16,7 +16,7 @@
                 $_SESSION['confirmSaveMeal'] = "Erreur durant l'enregistrement du repas.";
             }
             header("Location: calorie.php");
-            exit;
+            exit(0);
         }
     }
 
@@ -39,7 +39,7 @@
         </div>
 
         <?php if ( isset($confirmSaveMeal) ):?>
-            <p id="confirmSaveMeal"><?=$confirmSaveMeal?></p>
+            <p id="confirmationMsg"><?=$confirmSaveMeal?></p>
         <?php endif; ?>
 
         <div class="date-navigation" id="dateNav" data-date="<?= $date ?>">
