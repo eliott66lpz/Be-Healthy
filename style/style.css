@@ -562,7 +562,7 @@ body {
         border-color: #D3B3F2;
     }
 
-    .meal-favorite .mealType {
+    .meal-favorite .mealType, .popupMealType {
         /* order: -2; */
         display: flex;
         align-items: center;
@@ -609,12 +609,91 @@ body {
 
     .meal-favorite details[open] .btnSelectMeal {
         border-color: #D3B3F2;
-        font-size: 1.6rem;
+        color: #D3B3F2;
     }
 
     .meal-favorite .mealIngredients {
         gap: 2px;
         padding: 0 12px 12px 28px;
+    }
+
+    #popupAddMeal {
+        width: calc(100% - 36px);
+        max-width: 420px;
+        max-height: calc(100dvh - 110px);
+        border: 2px solid #D3B3F2;
+        border-radius: 20px;
+        box-sizing: border-box;
+        padding: 22px 16px 14px;
+        color: #858585;
+        background-color: #f5f3f0;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    #popupAddMeal[open] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #popupAddMeal .btnCloseMealPage {
+        top: 8px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 2px solid #858585;
+        border-radius: 50%;
+        font-size: 1rem;
+        transform: none;
+        text-decoration: none;
+    }
+
+    .popupMealType {
+        margin: 0 0 14px;
+    }
+
+    .popupMealName, .popupMealKcal {
+        margin: 0 4px 6px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .popupMealKcal {
+        color: #D3B3F2;
+    }
+
+    #popupAddMeal .mealIngredients {
+        gap: 2px;
+        padding: 0 4px;
+    }
+
+    #popupAddMeal .date-navigation {
+        margin: 16px 0 8px;
+        border: 2px solid #D3B3F2;
+        border-radius: 50px;
+        background-color: white;
+    }
+
+    #popupAddMeal .date-navigation button {
+        color: #D3B3F2;
+        padding: 4px 14px;
+    }
+
+    #popupAddMeal .dateText-nav {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .btnValidatePopup {
+        width: 100%;
+        font-size: 1rem;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 12px;
+        color: #858585;
+        background-color: white;
     }
 }
 

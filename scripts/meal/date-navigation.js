@@ -56,7 +56,9 @@ nav.addEventListener('click', async (event) => {
 
     currentDate = newDate;
     updateDate(currentDate);
-    window.location.reload();
+    if ( nav.dataset.reload !== 'false' ) {
+        window.location.reload();
+    }
 });
 
 updateDate(currentDate);

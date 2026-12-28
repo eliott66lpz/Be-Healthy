@@ -1,8 +1,11 @@
 const btnFavorites = document.querySelectorAll('.btnFavorite');
 
+const btnSelectMeals = document.querySelectorAll('.btnSelectMeal');
+const btnClosePopup = document.querySelector('#btnClosePopup');
+const popup = document.querySelector('#popupAddMeal');
+
 const PATH_TOGGLE_FAVORITE = '/Be-Healthy/meal/toggle-favorite.php';
 const PATH_IMG = '/Be-Healthy/style/icons/calorie/favorite';
-
 
 btnFavorites.forEach((btn) => {
     btn.addEventListener('click', async (event) => {
@@ -46,3 +49,61 @@ btnFavorites.forEach((btn) => {
 
     });
 });
+
+if ( popup ) {
+    btnSelectMeals.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            // Infos du repas sélectionné
+            const mealForm = btn.closest('form');
+            const mealInfos = btn.closest('details');
+
+            // Type du repas et son img
+            const clonedMealType = mealForm.querySelector('.mealType').cloneNode(true);
+            const popupMealType = popup.querySelector('.popupMealType');
+
+            // réinitialiser le contenu
+            popupMealType.textContent = '';
+
+            // List figée != dynamique => la réindexation supprime des elt de la liste initiale
+            const elementsTypeList = Array.from(clonedMealType.childNodes);
+
+            // insérer les (nouveaux) éléments
+            elementsTypeList.forEach((child) => {
+                popupMealType.appendChild(child);
+            });
+
+            // Nom & kcal
+            const popupMealName = popup.querySelector('.popupMealName');
+            const popupMealKcal = popup.querySelector('.popupMealKcal');
+
+            popupMealName.textContent = mealInfos.querySelector('.mealName').textContent;
+            popupMealKcal.textContent = mealInfos.querySelector('.mealKcal').textContent;
+
+            // Ingrédients
+            const popupMealIngredients = popup.querySelector('.mealIngredients');
+            const ingredients = mealInfos.querySelector('.mealIngredients').cloneNode(true);
+
+            // réinitialiser le contenu
+            popupMealIngredients.textContent = '';
+
+            // List figée != dynamique => la réindexation supprime des elt de la liste initiale
+            const ingredientsList = Array.from(ingredients.childNodes);
+
+            // insérer les (nouveaux) ingrédients
+            ingredientsList.forEach((child) => {
+                popupMealIngredients.appendChild(child);
+            });
+
+            // Valeurs transmises par le form
+            popup.querySelector('.popupInputIdMeal').value = btn.value;
+            popup.querySelector('.popupInputMealType').value = mealForm.querySelector('.inputMealType').value;
+
+
+            popup.showModal();
+        });
+    });
+
+    btnClosePopup.addEventListener('click', () => {
+        popup.close();
+    });
+}

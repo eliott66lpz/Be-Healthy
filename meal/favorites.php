@@ -21,6 +21,7 @@
 ?>
 
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
+<?php require_once __DIR__ . '/popupAddMeal.php'; ?>
 
     <main id="mealFavorite" class="meal-favorite">
         <header class="mealPageHeader">
@@ -35,7 +36,7 @@
         <section class="mealsMenu">
             <?php foreach ( $mealsType as $key => $type ): ?>
                 <form method="POST" action="">
-                    <input type="hidden" name="type_repas" value="<?= $key ?>">
+                    <input type="hidden" name="type_repas" value="<?= $key ?>" class="inputMealType">
 
                     <h3 class="mealType">
                         <img class="mealIcon" src="/Be-Healthy/style/icons/calorie/<?=$key?>.svg" alt="Logo <?=$type?>">
@@ -59,7 +60,7 @@
 
                                         <span class="mealKcal">Consommé : <?= (int) $meal['total']['calories'] ?> kcal</span>
                                     </span>
-                                    <button type="submit" name="idMeal" value="<?= (int) $meal['id'] ?>"
+                                    <button type="button" name="idMeal" value="<?= (int) $meal['id'] ?>"
                                             class="btnSelectMeal" aria-label="Choisir le repas">
                                         +
                                     </button>
@@ -87,4 +88,5 @@
         </section>
     </main>
     <script src="/Be-Healthy/scripts/meal/favorites.js"></script>
+    <script src="/Be-Healthy/scripts/meal/date-navigation.js"></script>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
