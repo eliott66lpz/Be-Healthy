@@ -11,7 +11,7 @@
 
     $mealsByType = [];
     if ( !empty($idUser) ) {
-        $favoritesMealsUnformatted = getFavoritesMealsFromUser($idUser);
+        $favoritesMealsUnformatted = getFavoritesMealsOfUser($idUser);
         $mealsFavorites = formatMealsInfo($favoritesMealsUnformatted, 'id_repas');
 
         foreach ( $mealsFavorites as $meal ) {

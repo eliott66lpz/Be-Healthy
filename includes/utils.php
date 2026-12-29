@@ -24,6 +24,7 @@
             if( !isset($meals[$id]) ) {
                 $meals[$id] = [
                     'id' => (int) $id, // id_repas ou id_conso en fonction de 'nameIdColumn'
+                    'id_repas' => $row['id_repas'],
                     'type' => $row['type_repas'] ?? null,
                     'nom' => $row['nomRepas'],
                     'total' => [
@@ -53,6 +54,19 @@
             }
         }
         return date(FORMAT_DATE_DB);
+    }
+
+    /* marque si le repas est favoris ou non (accessible avec $meal['favorite'] = 'true'/'false';*/
+    function markFavoriteMeals(array $meals, array $favMeals) : array {
+        // retourne le tableau réindexé par 'id_repas' de repas
+        $favMealsIds = array_column($favMeals, 'id_repas', null);
+
+        foreach ( $meals as &$meal ){
+            $meal['favorite'] = in_array($meal['id_repas'], $favMealsIds);
+        }
+        unset($meal); // référence reste active sur dernier élément du tableau
+
+        return $meals;
     }
 
     function getSessionDate() : string {

@@ -163,12 +163,12 @@ body {
         gap: 20px;
     }
 
-    .mealTypeSection img, .meal-deleter .mealIcon {
+    .mealTypeSection img, .meal-deleter .mealIcon, .meal-history .mealIcon {
         width: 40px;
         height: 40px;
     }
 
-    .mealTypeSection label, .meal-deleter .mealType {
+    .mealTypeSection label, .meal-deleter .mealType, .meal-history .mealType {
         flex: 1;
         font-family: 'Poppins', sans-serif;
         text-transform: uppercase;
@@ -198,8 +198,8 @@ body {
         font-family: 'Poppins', sans-serif;
     }
 
-    /* Ajout/Suppression/favoris des repas */
-    .meal-selector, .meal-deleter, .meal-favorite {
+    /* Ajout/Suppression/Favoris/Historique des repas */
+    .meal-selector, .meal-deleter, .meal-favorite, .meal-history {
         display: flex;
         flex-direction: column;
         height: calc(100dvh - 70px);
@@ -367,7 +367,7 @@ body {
         list-style: none;
     }
 
-    .mealName, .meal-deleter .mealEmptyText {
+    .mealName, .meal-deleter .mealEmptyText, .meal-history .mealEmptyText {
         flex: 1;
         color: #858585;
         font-size: 0.9rem;
@@ -453,13 +453,13 @@ body {
     }
 
     /* Suppression des repas : meal-delete.php */
-    .meal-deleter .mealsMenu, .meal-favorite .mealsMenu {
+    .meal-deleter .mealsMenu, .meal-history .mealsMenu, .meal-favorite .mealsMenu {
         border: none;
         background-color: transparent;
         padding: 0;
     }
 
-    .meal-deleter .mealsMenu form, .meal-favorite .mealsMenu {
+    .meal-deleter .mealsMenu form, .meal-history .mealsMenu form , .meal-favorite .mealsMenu {
         gap: 12px;
         padding-bottom: 14px;
         overflow: auto;
@@ -467,7 +467,7 @@ body {
     }
 
     /* carte avec repas */
-    .meal-deleter .mealItem {
+    .meal-deleter .mealItem, .meal-history .mealItem {
         position: relative;
         border: 2px solid #D3B3F2;
         border-radius: 15px;
@@ -476,7 +476,7 @@ body {
     }
 
     /* carte sans repas */
-    .meal-deleter .mealItem--empty {
+    .meal-deleter .mealItem--empty, .meal-history .mealItem--empty {
         display: grid;
         align-items: center;
         grid-template-columns: 40px 1fr;
@@ -485,38 +485,38 @@ body {
         border: none;
     }
 
-    .meal-deleter .mealItem--empty .mealIcon {
+    .meal-deleter .mealItem--empty .mealIcon, .meal-history .mealItem--empty .mealIcon {
         grid-row: 1 / span 2;
     }
 
-    .meal-deleter .mealSummary, .meal-favorite .mealSummary {
+    .meal-deleter .mealSummary, .meal-history .mealSummary , .meal-favorite .mealSummary {
         justify-content: flex-start;
         gap: 20px;
         padding: 15px 70px 10px 20px;
     }
 
-    .meal-deleter .mealHeader, .meal-favorite .mealHeader {
+    .meal-deleter .mealHeader, .meal-history .mealHeader , .meal-favorite .mealHeader {
         display: flex;
         flex-direction: column;
     }
 
-    /* taille du texte de : meal-delete.php */
-    .meal-deleter {
+    /* taille du texte de : meal-delete.php & history.php */
+    .meal-deleter, .meal-history {
         font-size: 0.8rem;
     }
 
-    .meal-deleter .mealName, .meal-favorite .mealName {
+    .meal-deleter .mealName, .meal-history .mealName, .meal-favorite .mealName {
         font-weight: bold;
         padding: 0 20px 8px;
         margin: 0;
     }
 
-    .meal-deleter .mealIngredients, .meal-favorite .mealIngredients {
+    .meal-deleter .mealIngredients, .meal-history .mealIngredients, .meal-favorite .mealIngredients {
         padding: 0 20px 15px;
     }
 
-    /* Bouton supprimer : meal-delete.php */
-    .meal-deleter .btnDeleteMeal {
+    /* Bouton supprimer : meal-delete.php & Bouton sélectionner : history.php */
+    .meal-deleter .btnDeleteMeal, .meal-history .btnSelectMeal {
         position: absolute;
         top: 12px;
         right: 15px;
@@ -588,7 +588,7 @@ body {
     }
 
     /* icon factice droite du type_repas : centré correctement le texte */
-    .mealGroup .mealType::after {
+    .meal-selector .mealGroup .mealType::after {
         content: "";
         width: 36px;
         height: 36px;
@@ -626,11 +626,11 @@ body {
         font-size: 0.85rem;
     }
 
-    .meal-favorite .mealName {
+    .meal-favorite .mealName, .meal-history .mealName {
         padding: 0;
     }
 
-    .meal-favorite details[open] .btnSelectMeal {
+    .meal-favorite details[open] .btnSelectMeal, .meal-history details[open] .btnSelectMeal {
         border-color: #D3B3F2;
         color: #D3B3F2;
     }
@@ -726,6 +726,21 @@ body {
         min-height: 0;
     }
 
+    .mealTitleFav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 36px 8px 0;
+    }
+
+    .meal-history .mealName {
+        margin: 0;
+    }
+
+    /* ingrédients alignés sous le nom du repas*/
+    .meal-history .mealIngredients {
+        padding: 0 36px 15px 53px;
+    }
 }
 
 /* CSS Page Paramètres */

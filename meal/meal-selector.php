@@ -15,16 +15,12 @@
 
     $idUser = getUser();
     $date = getSessionDate();
-    $favoritesMeals = getFavoritesMealsFromUser($idUser);
-    $favoritesMealsId = array_column($favoritesMeals, 'id_repas', null);
+    $favoritesMeals = getFavoriteMealsIds($idUser);
 
     $mealsUnformatted = getMealsFromType($type);
     $meals = formatMealsInfo($mealsUnformatted);
 
-    foreach ( $meals as &$meal ) {
-        $meal['favorites'] = (string) in_array($meal['id'], $favoritesMealsId);
-    }
-    unset($meal); // référence reste active sur dernier élément du tableau
+    $meals = markFavoriteMeals($meals, $favoritesMeals);
 ?>
 
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
@@ -38,11 +34,11 @@
 
         <div class="mealSelectorActions">
             <a href="/Be-Healthy/meal/favorites.php" id="btnFavoriteMeals" class="mealSelectorSidebar">
-                <img src="/Be-Healthy/style/icons/calorie/favorite-fill.svg" alt="Logo repas favoris" class="mealSelectorSidebarIcon">
+                <img src="/Be-Healthy/style/icons/calorie/favorite-fill.svg" alt="Logo des repas favoris" class="mealSelectorSidebarIcon">
                 <span>FAVORIS</span>
             </a>
             <a href="/Be-Healthy/meal/history.php" type="button" id="btnHistoryMeals" class="mealSelectorSidebar">
-                <img src="/Be-Healthy/style/icons/calorie/history.svg" alt="Logo repas favoris" class="mealSelectorSidebarIcon">
+                <img src="/Be-Healthy/style/icons/calorie/history.svg" alt="Logo historique des repas" class="mealSelectorSidebarIcon">
                 <span>HISTORIQUE</span>
             </a>
         </div>
@@ -71,8 +67,8 @@
                             <li class="visible">
                                 <details class="mealItem">
                                     <summary class="mealSummary">
-                                        <button type="button" class="btnFavorite" data-pressed="<?= empty($meal['favorites']) ? 'false' : 'true' ?>">
-                                            <img src="/Be-Healthy/style/icons/calorie/<?= empty($meal['favorites']) ? 'favorite' : 'favorite-fill'?>.svg" alt="Logo repas favoris">
+                                        <button type="button" class="btnFavorite" data-pressed="<?= empty($meal['favorite']) ? 'false' : 'true' ?>">
+                                            <img src="/Be-Healthy/style/icons/calorie/<?= empty($meal['favorite']) ? 'favorite' : 'favorite-fill'?>.svg" alt="Logo repas favoris">
                                         </button>
 
                                         <span class="mealName"><?= htmlspecialchars($meal['nom']) ?></span>

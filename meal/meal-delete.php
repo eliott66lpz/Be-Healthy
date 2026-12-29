@@ -55,7 +55,7 @@
 
                     <div class="mealItem <?= $meal === null ? 'mealItem--empty' : '' ?>" >
                         <?php if ($meal === null ): ?>
-                            <!-- lunch logo -->
+
                             <img class="mealIcon" src="/Be-Healthy/style/icons/calorie/<?=$key?>.svg" alt="Logo <?=$type?>">
                             <span class="mealType"><?= htmlspecialchars($type) ?></span>
                             <span class="mealEmptyText">Aucun repas complété.</span>
