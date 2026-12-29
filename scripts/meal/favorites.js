@@ -54,11 +54,11 @@ if ( popup ) {
     btnSelectMeals.forEach((btn) => {
         btn.addEventListener('click', () => {
             // Infos du repas sélectionné
-            const mealForm = btn.closest('form');
+            const mealGroup = btn.closest('.mealGroup');
             const mealInfos = btn.closest('details');
 
             // Type du repas et son img
-            const clonedMealType = mealForm.querySelector('.mealType').cloneNode(true);
+            const clonedMealType = mealGroup.querySelector('.mealType').cloneNode(true);
             const popupMealType = popup.querySelector('.popupMealType');
 
             // réinitialiser le contenu
@@ -96,7 +96,7 @@ if ( popup ) {
 
             // Valeurs transmises par le form
             popup.querySelector('.popupInputIdMeal').value = btn.value;
-            popup.querySelector('.popupInputMealType').value = mealForm.querySelector('.inputMealType').value;
+            popup.querySelector('.popupInputMealType').value = mealGroup.querySelector('.inputMealType').value;
 
 
             popup.showModal();

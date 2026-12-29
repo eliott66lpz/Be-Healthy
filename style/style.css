@@ -36,7 +36,7 @@ body {
 @font-face {
     font-family: "Fredoka";
     src:
-            local('./fonts/Fredoka'),
+            local('Fredoka'),
             url('./fonts/Fredoka-VariableFont_wdth,wght.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
@@ -399,6 +399,12 @@ body {
         height: 26px;
     }
 
+    .meal-selector .mealKcal {
+        display: block;
+        padding: 0 22px 6px;
+        font-size: 0.85rem;
+    }
+
     .mealIngredients {
         display: flex;
         flex-direction: column;
@@ -446,7 +452,7 @@ body {
         display: none;
     }
 
-    /* Suppression des repas */
+    /* Suppression des repas : meal-delete.php */
     .meal-deleter .mealsMenu, .meal-favorite .mealsMenu {
         border: none;
         background-color: transparent;
@@ -460,7 +466,7 @@ body {
         overscroll-behavior: contain;
     }
 
-    /* Carte avec repas */
+    /* carte avec repas */
     .meal-deleter .mealItem {
         position: relative;
         border: 2px solid #D3B3F2;
@@ -469,7 +475,7 @@ body {
         flex-shrink: 0;
     }
 
-    /* Carte sans repas */
+    /* carte sans repas */
     .meal-deleter .mealItem--empty {
         display: grid;
         align-items: center;
@@ -489,15 +495,12 @@ body {
         padding: 15px 70px 10px 20px;
     }
 
-    .meal-selector .mealSummary {
-        padding-left: 10px;
-    }
-
     .meal-deleter .mealHeader, .meal-favorite .mealHeader {
         display: flex;
         flex-direction: column;
     }
 
+    /* taille du texte de : meal-delete.php */
     .meal-deleter {
         font-size: 0.8rem;
     }
@@ -512,7 +515,7 @@ body {
         padding: 0 20px 15px;
     }
 
-    /* Bouton supprimer */
+    /* Bouton supprimer : meal-delete.php */
     .meal-deleter .btnDeleteMeal {
         position: absolute;
         top: 12px;
@@ -520,7 +523,7 @@ body {
         padding: 0;
     }
 
-    /* Message de confirmation/d'erreur */
+    /* Message de confirmation/d'erreur : meal-delete.php */
     .meal-deleter #confirmationMsg {
         margin: 0;
         color: #CA3F42;
@@ -548,7 +551,7 @@ body {
         overscroll-behavior: contain;
     }
 
-    /* Une carte par type de repas */
+    /* Un panel par type_repas */
     .meal-favorite .mealsMenu form {
         flex: 0 0 auto;
         gap: 0;
@@ -562,7 +565,8 @@ body {
         border-color: #D3B3F2;
     }
 
-    .meal-favorite .mealType, .popupMealType {
+    /* En-tête du type_repas page favoris, pop-up & meal-selector */
+    .meal-favorite .mealType, .popupMealType, .mealGroup .mealType {
         /* order: -2; */
         display: flex;
         align-items: center;
@@ -574,9 +578,28 @@ body {
         color: #858585;
     }
 
-    .meal-favorite .mealIcon {
+    /* Type_repas en haut du menu scrollable de meal-selector.php */
+    .mealGroup .mealType p {
+        flex: 1;
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: 500;
+        margin: 10px 0;
+    }
+
+    /* icon factice droite du type_repas : centré correctement le texte */
+    .mealGroup .mealType::after {
+        content: "";
         width: 36px;
         height: 36px;
+    }
+
+    .meal-favorite .mealIcon, .mealGroup .mealIcon, #popupAddMeal .mealIcon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .meal-favorite .mealIcon {
         margin-bottom: -12px;
     }
 
@@ -695,6 +718,14 @@ body {
         color: #858585;
         background-color: white;
     }
+
+    .mealGroup {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+    }
+
 }
 
 /* CSS Page Paramètres */

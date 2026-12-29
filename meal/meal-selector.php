@@ -1,7 +1,16 @@
 <?php require_once __DIR__ . '/../config/init.php';
     requireLogin();
 
+    // modif allowedTypes (changer en mealsType)
     $allowedTypes = ['petit_dejeuner', 'dejeuner', 'diner'];
+    $date = getSessionDate();
+
+    $mealsType = [
+        'petit_dejeuner' => 'Petit-Déjeuner',
+        'dejeuner' => 'Déjeuner',
+        'diner' => 'Dîner'
+    ];
+
     $type = $_GET['type'] ?? '';
     if ( !in_array($type, $allowedTypes, true) ) {
         header("Location: calorie.php");
@@ -21,6 +30,7 @@
 ?>
 
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
+<?php require_once __DIR__ . '/popupAddMeal.php'; ?>
 
     <main id="mealSelector" class="meal-selector">
         <header class="mealPageHeader">
@@ -44,45 +54,59 @@
             <input type="search" id="searchMeal" placeholder="Rechercher un repas"/>
         </label>
 
-        <!-- Srollable menu -->
-        <section class="mealsMenu">
-            <h3 class="mealsMenuTitle">Choisir mon repas</h3>
+        <div class="mealGroup">
 
-            <form method="POST" action="/Be-Healthy/meal/calorie.php">
-                <input type="hidden" name="type_repas" value="<?= htmlspecialchars($type); ?>">
+            <h3 class="mealType">
+                <img class="mealIcon" src="/Be-Healthy/style/icons/calorie/<?=$type?>.svg" alt="Logo <?=$type?>">
+                <p><?= $mealsType[$type] ?></p>
+            </h3>
 
-                <ul class="mealsScrollMenu">
-                    <?php foreach ($meals as $meal): ?>
-                        <li class="visible">
-                            <details class="mealItem">
-                                <summary class="mealSummary">
-                                    <button type="button" class="btnFavorite" data-pressed="<?= empty($meal['favorites']) ? 'false' : 'true' ?>">
-                                        <img src="/Be-Healthy/style/icons/calorie/<?= empty($meal['favorites']) ? 'favorite' : 'favorite-fill'?>.svg" alt="Logo repas favoris">
-                                    </button>
-                                    <span class="mealName"><?= htmlspecialchars($meal['nom']) ?></span>
-                                    <button type="submit" name="idMeal" value="<?= (int) $meal['id'] ?>" class="btnSelectMeal">+</button>
-                                </summary>
-                                <ul class="mealIngredients">
-                                    <?php forEach($meal['ingredients'] as $ingredient) : ?>
-                                        <?php if( isset($ingredient['nomIngredient']) && isset($ingredient['quantite_g']) ) : ?>
-                                            <li>
-                                                <span><?= htmlspecialchars( $ingredient['nomIngredient'] )?></span>
-                                                <span><?= $ingredient['quantite_g'] ?>g</span>
-                                            </li>
-                                        <?php endif; ?>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </details>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </form>
+            <!-- Srollable menu -->
+            <section class="mealsMenu">
+                <h3 class="mealsMenuTitle">Choisir mon repas</h3>
 
-            <p id="noMealResult">Aucun repas trouvé</p>
-        </section>
+                <form method="POST" action="/Be-Healthy/meal/calorie.php">
+                    <input type="hidden" name="type_repas" value="<?= htmlspecialchars($type); ?>" class="inputMealType">
+
+                    <ul class="mealsScrollMenu">
+                        <?php foreach ($meals as $meal): ?>
+                            <li class="visible">
+                                <details class="mealItem">
+                                    <summary class="mealSummary">
+                                        <button type="button" class="btnFavorite" data-pressed="<?= empty($meal['favorites']) ? 'false' : 'true' ?>">
+                                            <img src="/Be-Healthy/style/icons/calorie/<?= empty($meal['favorites']) ? 'favorite' : 'favorite-fill'?>.svg" alt="Logo repas favoris">
+                                        </button>
+
+                                        <span class="mealName"><?= htmlspecialchars($meal['nom']) ?></span>
+
+                                        <button type="button" name="idMeal" value="<?= (int) $meal['id'] ?>" class="btnSelectMeal">+</button>
+                                    </summary>
+
+                                    <span class="mealKcal">Consommé : <?= (int) $meal['total']['calories'] ?> kcal</span>
+
+                                    <ul class="mealIngredients">
+                                        <?php forEach($meal['ingredients'] as $ingredient) : ?>
+                                            <?php if( isset($ingredient['nomIngredient']) && isset($ingredient['quantite_g']) ) : ?>
+                                                <li>
+                                                    <span><?= htmlspecialchars( $ingredient['nomIngredient'] )?></span>
+                                                    <span><?= $ingredient['quantite_g'] ?>g</span>
+                                                </li>
+                                            <?php endif; ?>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </details>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </form>
+
+                <p id="noMealResult">Aucun repas trouvé</p>
+            </section>
+        </div>
     </main>
     <script src="/Be-Healthy/scripts/meal/meal-selector.js"></script>
     <script src="/Be-Healthy/scripts/meal/favorites.js"></script>
+    <script src="/Be-Healthy/scripts/meal/date-navigation.js"></script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
 

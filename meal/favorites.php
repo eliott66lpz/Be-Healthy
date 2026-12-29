@@ -35,7 +35,7 @@
 
         <section class="mealsMenu">
             <?php foreach ( $mealsType as $key => $type ): ?>
-                <form method="POST" action="">
+                <form method="POST" action="" class="mealGroup">
                     <input type="hidden" name="type_repas" value="<?= $key ?>" class="inputMealType">
 
                     <h3 class="mealType">
