@@ -1,10 +1,6 @@
 <?php require_once __DIR__ . '/../config/init.php';
     requireLogin();
 
-    // modif allowedTypes (changer en mealsType)
-    $allowedTypes = ['petit_dejeuner', 'dejeuner', 'diner'];
-    $date = getSessionDate();
-
     $mealsType = [
         'petit_dejeuner' => 'Petit-Déjeuner',
         'dejeuner' => 'Déjeuner',
@@ -12,11 +8,13 @@
     ];
 
     $type = $_GET['type'] ?? '';
-    if ( !in_array($type, $allowedTypes, true) ) {
+    if ( !array_key_exists($type, $mealsType) ) {
         header("Location: calorie.php");
         exit(0);
     }
+
     $idUser = getUser();
+    $date = getSessionDate();
     $favoritesMeals = getFavoritesMealsFromUser($idUser);
     $favoritesMealsId = array_column($favoritesMeals, 'id_repas', null);
 
