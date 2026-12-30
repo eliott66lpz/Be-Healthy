@@ -105,5 +105,11 @@ if ( popup ) {
 
     btnClosePopup.addEventListener('click', () => {
         popup.close();
+
+        if ( document.querySelector('.meal-history .date-navigation') ) {
+            // date-nav history.php doit se màj avec date sélectionnée dans pop-up
+            window.location.reload();
+        }
+
     });
 }

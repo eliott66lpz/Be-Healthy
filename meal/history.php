@@ -20,6 +20,7 @@
 ?>
 
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
+<?php require_once __DIR__ . '/popupAddMeal.php'; ?>
 
     <main class="meal-history">
         <header class="mealPageHeader">
@@ -27,7 +28,7 @@
             <a href="/Be-Healthy/meal/calorie.php" class="btnCloseMealPage">X</a>
         </header>
 
-        <div class="date-navigation" id="dateNav" data-date="<?= $date ?>">
+        <div class="date-navigation" data-date="<?= $date ?>">
             <button type="button" id="btnPrevious" data-day="-1" aria-label="Bouton jour précédent"><</button>
             <span class="dateText-nav"></span>
             <button type="button" id="btnNext" data-day="+1" aria-label="Bouton jour suivant">></button>
@@ -37,6 +38,7 @@
             <form method="POST" action="" class="mealGroup">
                 <?php foreach ( $mealsType as $key => $type ): ?>
                     <?php $meal = $mealsByType[$key] ?? null; ?>
+                    <input type="hidden" name="type_repas" value="<?= $key ?>" class="inputMealType">
 
                     <div class="mealItem <?= $meal === null ? 'mealItem--empty' : '' ?>" >
                         <?php if ($meal === null ): ?>
