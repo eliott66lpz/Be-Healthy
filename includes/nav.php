@@ -23,7 +23,7 @@
     </a>
 
     <!-- Paramètres -->
-    <a href="/Be-Healthy/settings/settings.php">
+    <a href="/Be-Healthy/settings/parametres.php">
         <img src="/Be-Healthy/style/icons/navigation/settings.svg">
     </a>
 
