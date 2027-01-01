@@ -124,7 +124,7 @@ body {
     text-decoration: none;
     font-size: 25px;
     opacity: 0.6;
-    color : #d3b4ff ;
+    color: #d3b4ff;
 }
 
 .nav-icon.active {
@@ -178,7 +178,6 @@ body {
     cursor: pointer;
 }
 
-
 /* Barre de navigation commune (nav.php / footer.php) */
 .mobile-frame hr {
     display: none;
@@ -208,3 +207,8 @@ footer {
     color: #9e9e9e;
     padding-bottom: 6px;
 }
+
+.liste-exos-seance { list-style: none; margin: 10px 0; text-align: left; }
+.liste-exos-seance li { display: flex; justify-content: space-between; padding: 6px 8px; background: #f5f2eb; border-radius: 8px; margin-bottom: 5px; }
+.ajout-exo-seance { display: flex; gap: 6px; margin-top: 8px; }
+.ajout-exo-seance button { background: #d3b4ff; color: #fff; border: none; border-radius: 12px; padding: 6px 10px; cursor: pointer; }

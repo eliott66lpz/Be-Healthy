@@ -36,8 +36,8 @@ const detailsExercices = {
 };
 
 // Liste pour mémoriser les favoris (et élément actuellement affiché dans la pop-up)
-const favoris = [];
-const elementActuel = "";
+let favoris = [];
+let elementActuel = "";
 
 // 3. Fonctions pour ouvrir et fermer la pop-up
 function ouvrirPopup(titre, description) {
@@ -124,3 +124,82 @@ popupModal.addEventListener("click", function (event) {
         fermerPopup();
     }
 });
+
+// --- Modification simple des séances (ajout / suppression d'exercices) ---
+let seancesPerso = JSON.parse(localStorage.getItem("seancesPerso")) || {
+    pecs_triceps: ["Développé Couché", "Pompes", "Dips"],
+    haut_corps: ["Développé Couché", "Élévation Latérale", "Curl Biceps", "Tractions"],
+    core_abs: ["Crunch Abdominal"],
+    leg_day: ["Squat"]
+};
+
+let seanceCourante = "core_abs";
+
+function sauvegarderSeances() {
+    localStorage.setItem("seancesPerso", JSON.stringify(seancesPerso));
+}
+
+function afficherEditeurSeance(codeSeance) {
+    seanceCourante = codeSeance;
+    if (!seancesPerso[codeSeance]) seancesPerso[codeSeance] = [];
+
+    const liste = seancesPerso[codeSeance];
+    let html = "<div class='seance-editeur'>";
+    html += "<label>Changer de séance : <select id='switchSeance'>";
+    for (let i = 1; i < seanceSelect.options.length; i++) {
+        const opt = seanceSelect.options[i];
+        const sel = opt.value === codeSeance ? "selected" : "";
+        html += `<option value="${opt.value}" ${sel}>${opt.text}</option>`;
+    }
+    html += "</select></label>";
+
+    html += "<ul class='liste-exos-seance'>";
+    liste.forEach((nomExo, idx) => {
+        html += `<li>${nomExo} <button type="button" onclick="supprimerExoSeance(${idx})">✕</button></li>`;
+    });
+    html += "</ul>";
+
+    html += "<div class='ajout-exo-seance'><select id='selectAjoutExo'>";
+    for (let i = 1; i < exerciceSelect.options.length; i++) {
+        html += `<option value="${exerciceSelect.options[i].text}">${exerciceSelect.options[i].text}</option>`;
+    }
+    html += "</select><button type='button' onclick='ajouterExoSeance()'>+ Ajouter</button></div></div>";
+
+    elementActuel = "Séance";
+    modalTitle.textContent = "Modifier la séance";
+    modalBody.innerHTML = html;
+    popupModal.classList.remove("hidden");
+
+    document.getElementById("switchSeance").addEventListener("change", (e) => {
+        afficherEditeurSeance(e.target.value);
+    });
+}
+
+function ajouterExoSeance() {
+    const exo = document.getElementById("selectAjoutExo").value;
+    if (!exo) return;
+    seancesPerso[seanceCourante].push(exo);
+    sauvegarderSeances();
+    afficherEditeurSeance(seanceCourante);
+}
+
+function supprimerExoSeance(index) {
+    seancesPerso[seanceCourante].splice(index, 1);
+    sauvegarderSeances();
+    afficherEditeurSeance(seanceCourante);
+}
+
+seanceSelect.addEventListener("change", function () {
+    if (this.value !== "") afficherEditeurSeance(this.value);
+});
+
+btnVoirSeances.addEventListener("click", function () {
+    const mapMuscleSeance = {
+        pectoraux: "pecs_triceps",
+        triceps: "pecs_triceps",
+        quadriceps: "leg_day",
+        abdomen: "core_abs"
+    };
+    const code = mapMuscleSeance[muscleSelect.value] || "haut_corps";
+    afficherEditeurSeance(code);
+}, true);
